@@ -1,3 +1,71 @@
 site_name: What? Another Keyboard Guide!
 site_url: https://k33b0.github.io/guide/
 site_dir: _site
+site_author: /ˈkiː.bɔːrd/ (@k33b0)
+copyright: >-
+  Copyright <i class="fa">©</i> <span id="year">2026</span> /ˈkiː.bɔːrd/ (@k33b0).
+  Licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+site_description: >-
+  One day I'll add a proper description.
+
+# ---- To review: standard MkDocs settings that were not set ----
+# # These are commented out. Set a real value, then remove the "#".
+# site_description: "??????????"    # Site summary for search engines (description tag).
+# repo_name: "??????????"           # Display name for repo_url, for example "k33b0/guide".
+# remote_branch: "??????????"       # Branch that "mkdocs gh-deploy" pushes to (default gh-pages).
+# remote_name: "??????????"         # Git remote that "mkdocs gh-deploy" pushes to (default origin).
+# repo_url: "??????????"            # URL of the repository (must be a URL).
+# edit_uri: "??????????"            # Path from repo_url to the docs, for "Edit this page" links. Without repo_url it must be a full URL.
+# edit_uri_template: "??????????"   # Alternative to edit_uri. Do not set both.
+# docs_dir: "??????????"            # Markdown folder (default docs). Must exist.
+# dev_addr: "??????????"            # Address for "mkdocs serve", e.g. 127.0.0.1:8000.
+# use_directory_urls: "??????????"  # true: /page1/  false: /page1.html (true or false).
+# strict: "??????????"              # true: warnings stop the build (true or false).
+# nav: "??????????"                 # Sidebar order as a list. Replaces automatic order.
+# exclude_docs: "??????????"        # File patterns in docs/ that are not built at all.
+# draft_docs: "??????????"          # File patterns built by "serve" only, not "build".
+# not_in_nav: "??????????"          # File patterns that need no nav entry (no INFO note).
+# extra_css: "??????????"           # List of extra stylesheets in docs/.
+# extra_javascript: "??????????"    # List of extra scripts in docs/.
+# extra_templates: "??????????"     # List of extra templates in docs/ to render.
+# markdown_extensions: "??????????" # List of Python-Markdown extensions.
+# watch: "??????????"               # List of extra paths that "mkdocs serve" watches.
+# validation: "??????????"          # Which link problems are warnings (a mapping).
+# ---- End of settings to review ----
+
+theme:
+  name: null
+  custom_dir: theme
+  locale: en
+  static_templates:
+    - 404.html
+plugins: []
+hooks:
+  - mkdocs_hooks.py
+extra:
+  sections:
+    1-pcb: PCB
+    2-firmware: Firmware
+    3-case: Case
+    3-case/1-sub: One one one
+    3-case/2-sub: Two two two
+  css:
+    bootstrap:
+      url: "https://cdn.jsdelivr.net/gh/silvinor/bootlace@5.3.9/dist/css/bootlace.min.css"
+      hash: "sha256-1taxrAixKslxeg3l6rizqeGPV/TqVJtYWpyRukODMFo="
+    fontawesome:
+      url: "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      hash: "sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks="
+  js:
+    popper:
+      # Popper JS v2
+      url: "https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+      hash: "sha256-whL0tQWoY1Ku1iskqPFvmZ+CHsvmRWx/PIoEvIeWh4I="
+    bootstrap:
+      # Bootstrap v5.3.9
+      url: https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js
+      hash: "sha256-rs98T2QguTYrysS3I/ILYXg1ufLcWwex6VpjAA4s62w="
+    fuse:
+      # Fuse.js v7.5.0, ES module only.
+      url: "https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.mjs"
+      hash: "sha256-WrUk0SSSuyM1aOlgAEbhqqliPTbr5olYkUT33Jsdpvc="

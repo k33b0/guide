@@ -1,0 +1,46 @@
+// Bootstrap CSS loads from the CDN (see extra: in mkdocs.yml).
+// Only site styles go here. Bootstrap's CSS variables (--bs-*) are available.
+
+.debug {
+  outline: 1px dashed red;
+  > .debug {
+    outline-color: forestgreen;
+    > .debug {
+      outline-color: blue;
+    }
+  }
+}
+
+
+// Both top bars (sidebar brand and content search) share one fixed height,
+// so they line up no matter what is inside them.
+$topbar-height: 3.5rem;
+
+.navbar {
+  min-height: $topbar-height;
+}
+
+.bg-theme {
+  background-color: var(--bs-primary);
+}
+
+.text-theme {
+  color: var(--bs-body-bg);
+}
+
+// Bottom margin as tall as the fixed footer, so the end of the page is not
+// hidden behind it. The script at the bottom of theme/main.html measures the
+// footer and sets --footer-height. 4rem is used until the script has run.
+.mb-footer {
+  margin-bottom: var(--footer-height, 4rem);
+}
+
+// Like Bootstrap's sticky-bottom, but sticks just above the fixed footer
+// instead of at the very bottom of the window (where the footer would cover it).
+// It sticks inside its parent, so it never leaves the bottom of its column.
+// z-index 1020 is the same as Bootstrap's sticky-top and sticky-bottom.
+.sticky-footer {
+  position: sticky;
+  bottom: var(--footer-height, 4rem);
+  z-index: 1020;
+}

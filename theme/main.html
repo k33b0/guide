@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+{#- lang: the page language, from "theme: locale:" in mkdocs.yml (a standard
+    MkDocs setting). Screen readers use it to pick a voice, and browsers use it
+    for spelling, hyphenation and translation offers. #}
+<html lang="{{ config.theme.locale | default('en') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  {%- set description = (page.meta.description if page and page.meta.description) or config.site_description %}
+  {%- if description %}
+  <meta name="description" content="{{ description | e }}">
+  {%- endif %}
+
+  {#- Author: "site_author:" from mkdocs.yml (a standard MkDocs setting). #}
+  {%- if config.site_author %}
+  <meta name="author" content="{{ config.site_author | e }}">
+  {%- endif %}
+
+  {#- Canonical URL: the one official address of this page. It tells search
+      engines which address to list when a page can be reached in more than one
+      way (for example with and without "index.html"). MkDocs builds it from
+      "site_url:" in mkdocs.yml. The 404 page has no page, so no tag. #}
+  {%- if page and page.canonical_url %}
+  <link rel="canonical" href="{{ page.canonical_url }}">
+  {%- endif %}
+  <title>{% if page and page.title %}{{ page.title }} | {% endif %}{{ config.site_name }}</title>
+  {#- Browser tab icon: docs/favicon.svg. type tells the browser it is an SVG. #}
+  <link rel="icon" href="{{ 'favicon.svg'|url }}" type="image/svg+xml">
+  {%- for lib in config.extra.css.values() %}
+  <link rel="stylesheet" href="{{ lib.url }}" integrity="{{ lib.hash }}" crossorigin="anonymous">
+  {%- endfor %}
+
+  {#- Our own styles. Loaded after Bootstrap so they can override it. #}
+  <link rel="stylesheet" href="{{ 'css/theme.css'|url }}">
+
+  {#- Any extra stylesheets from "extra_css:" in mkdocs.yml (a standard MkDocs setting). #}
+  {%- for css in config.extra_css %}
+  <link rel="stylesheet" href="{{ css|url }}">
+  {%- endfor %}
+</head>
+<body>
+  <div class="container-fluid mb-footer">
+    <div class="row g-0 bg-theme text-theme">
+      <div class="col-md-3 col-lg-2 text-truncate">
+        <nav class="navbar px-2 px-lg-3">
+          <a class="navbar-brand overflow-hidden mw-100 me-0" href="{{ nav.homepage.url|url }}">
+            <img src="{{ 'favicon.svg'|url }}" alt="{{ config.site_name }}" width="32" height="32">
+          </a>
+        </nav>
+      </div>
+      <div class="col-md-9 col-lg-10">
+        <nav class="navbar navbar-expand-md px-2 px-lg-3">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topbar-content" aria-controls="topbar-content" aria-expanded="false" aria-label="Toggle search">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="topbar-content">
+            <span class="navbar-brand text-reset text-truncate d-none d-md-block">{{ config.site_name }}</span>
+            <!--
+            <form class="d-flex ms-auto" role="search">
+              <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+              <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+            -->
+          </div>
+        </nav>
+      </div>
+    </div>
+    <div class="row g-0 d">
+      <div class="col-md-9 col-lg-10 d-flex flex-column">
+        <main class="px-2 px-lg-3 py-2">
+          {%- if page and page.meta.heading %}
+          <header class="mb-3">
+            {{ page.meta.heading }}
+          </header>
+          {%- endif %}
+          {%- if page and not page.is_homepage %}
+          <aside class="bg-body-secondary p-1 mb-2 rounded">
+            <nav aria-label="breadcrumb" class="d-print-none">
+              <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item">
+                  <a href="{{ nav.homepage.url|url }}"><i class="fa-solid fa-house" aria-hidden="true"></i><span class="visually-hidden">Home</span></a>
+                </li>
+                {%- for section in page.ancestors | reverse %}
+                <li class="breadcrumb-item">{{ section.title }}</li>
+                {%- endfor %}
+                <li class="breadcrumb-item active" aria-current="page">{{ page.title }}</li>
+              </ol>
+            </nav>
+          </aside>
+          {%- endif %}
+          {% block content %}{{ page.content }}{% endblock %}
+        </main>
+        <aside class="px-2 px-lg-3 py-2 mt-auto sticky-footer bg-body">
+          {%- if page and (page.previous_page or page.next_page) %}
+          <nav class="d-flex justify-content-center gap-3 d-print-none" aria-label="Previous and next page">
+            {%- if page.previous_page %}
+            <a class="btn btn-outline-secondary text-truncate" href="{{ page.previous_page.url|url }}" rel="prev">
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {{ page.previous_page.title }}
+            </a>
+            {%- endif %}
+            {%- if page.next_page %}
+            <a class="btn btn-outline-secondary text-truncate" href="{{ page.next_page.url|url }}" rel="next">
+              {{ page.next_page.title }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            {%- endif %}
+          </nav>
+          {%- endif %}
+        </aside>
+      </div>
+      <div id="sidebar" class="col-md-3 col-lg-2 order-md-first align-self-start sticky-top">
+        <aside class="px-2 px-lg-3 py-2">
+          <ul class="nav flex-column flex-nowrap">
+          {%- for item in nav recursive %}
+            {%- if item.children %}
+            <li class="nav-item">
+              <h6 class="sidebar-heading mt-1 mb-1 text-body-secondary">{{ item.title }}</h6>
+              <ul class="nav flex-column flex-nowrap ps-2">
+                {{- loop(item.children) }}
+              </ul>
+            </li>
+            {%- else %}
+            <li class="nav-item">
+              <a class="nav-link{% if item.active %} active{% endif %} px-0 py-1 text-truncate" href="{{ item.url|url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a>
+            </li>
+            {%- endif %}
+          {%- endfor %}
+          </ul>
+        </aside>
+
+        {%- if page and page.toc %}
+          {%- set toc = page.toc.items %}
+          {%- if page.meta.heading %}
+            {%- set toc = toc[0].children + toc[1:] %}
+          {%- endif %}
+          {%- if toc %}
+        <aside class="px-2 px-lg-3 py-2 border-top d-print-none">
+          <h6 class="mt-1 mb-1 text-info"><i class="fa fa-circle-info"></i> On this page</h6>
+          <ul class="nav flex-column flex-nowrap">
+            {%- for item in toc recursive %}
+            <li class="nav-item">
+              <a class="nav-link px-0 py-1 text-truncate text-body-tertiary" href="{{ item.url }}">{{ item.title }}</a>
+              {%- if item.children %}
+              <ul class="nav flex-column flex-nowrap ps-2">
+                {{- loop(item.children) }}
+              </ul>
+              {%- endif %}
+            </li>
+            {%- endfor %}
+          </ul>
+        </aside>
+          {%- endif %}
+        {%- endif %}
+
+      </div>
+    </div>
+  </div>
+  <div id="footer" class="container-fluid fixed-bottom bg-body border-top bg-body-tertiary">
+    <footer class="row g-0">
+      <div class="col-12 small text-body-secondary text-center px-2 px-lg-3 py-3">
+        {{ config.copyright }}
+      </div>
+    </footer>
+  </div>
+
+  {#- ----------------------------------------------------------------------- #}
+
+  {%- for lib in config.extra.js.values() %}
+  <script src="{{ lib.url }}" integrity="{{ lib.hash }}" crossorigin="anonymous"{% if lib.url.endswith('.mjs') %} type="module"{% endif %}></script>
+  {%- endfor %}
+
+  {%- for script in config.extra_javascript %}
+  {{ script|script_tag }}
+  {%- endfor %}
+
+  {%- if page and page.meta.scripts %}
+    {%- for js in page.meta.scripts %}
+  <script src="{{ js|url }}"></script>
+    {%- endfor %}
+  {%- endif %}
+
+  <script>
+    (() => {
+      // sidebar sticky
+      const aside = document.getElementById("sidebar");
+      const footer = document.getElementById("footer");
+      const fit = () => {
+        const footerHeight = footer.offsetHeight;
+        document.documentElement.style.setProperty("--footer-height", footerHeight + "px");
+        aside.style.top = Math.min(0, innerHeight - footerHeight - aside.offsetHeight) + "px";
+      };
+      const observer = new ResizeObserver(fit);
+      observer.observe(aside);
+      observer.observe(footer);
+      addEventListener("resize", fit);
+
+      // copyright year
+      const span = document.getElementById("year");
+      if (!span) return;
+      const since = parseInt(span.textContent, 10);
+      const now = new Date().getFullYear();
+      if (now > since) span.textContent = since + "–" + now;
+    })();
+  </script>
+</body>
+</html>
