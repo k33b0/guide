@@ -2,9 +2,15 @@
 // scss/markdown.scss, which are compiled separately, so each one needs them.
 // Keeping them here sets them up in one place.
 //
-// Only mixin files are imported. A mixin outputs nothing until something
-// uses it with @include, so no Bootstrap CSS is added here: the Bootstrap
-// CSS itself comes from the CDN.
+// Only Bootstrap's functions, variables and mixins are imported. They output
+// nothing until something uses them (a mixin with @include), so no Bootstrap
+// CSS is added here: the Bootstrap CSS itself comes from the CDN.
+//
+// Bootstrap's functions and variables come first, because the mixins read
+// them (for example media-breakpoint-up() reads $grid-breakpoints). They are
+// the same values that the CDN stylesheet was built with.
+// Bootstrap sets its variables with !default, so a value set here before the
+// import (like $color-mode-type below) wins over Bootstrap's own.
 
 // color-mode(): styles that differ in light and dark mode.
 // $color-mode-type tells the mixin how dark mode is switched on. The Bootlace
@@ -12,7 +18,16 @@
 // so we use "media-query" too. (Bootstrap's default, "data", would mean a
 // data-bs-theme="dark" attribute in the HTML instead.)
 $color-mode-type: media-query;
+
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+
 @import "bootstrap/scss/mixins/color-mode";
+
+// media-breakpoint-up(xxl) and friends: rules for a screen size and up,
+// using Bootstrap's breakpoints (sm 576px, md 768px, lg 992px, xl 1200px,
+// xxl 1400px).
+@import "bootstrap/scss/mixins/breakpoints";
 
 // img-fluid(): the rules behind Bootstrap's .img-fluid class (images that
 // shrink to fit their column).

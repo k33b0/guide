@@ -79,3 +79,17 @@ h1, h2, h3, h4, h5, h6 {
 h2, h3, h4, h5, h6 {
   margin-top: 2rem;
 }
+
+// Comfortable line length for reading. Only text: tables, code blocks and
+// images can still use the full width of the content column.
+// ">" means only elements directly inside <main>, so a paragraph inside a
+// note box follows the box's width instead. Note boxes (div.admonition) stay
+// full width too: add .admonition to the list to narrow them as well.
+// 75ch: about 75 characters of the current font.
+// media-breakpoint-up(xxl): only on screens 1400px wide and up (Bootstrap's
+// xxl breakpoint). Below that, the content column is narrow enough already.
+@include media-breakpoint-up(xxl) {
+  main > :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6) {
+    max-width: 75ch;
+  }
+}

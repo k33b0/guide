@@ -42,9 +42,9 @@
 
   <a class="visually-hidden-focusable position-absolute z-3 m-2 btn btn-light btn-sm" href="#main-content">Skip to content</a>
 
-  <div class="container-fluid bg-theme text-theme d-print-none">
+  <div class="bg-theme text-theme d-print-none">
 
-    <nav class="navbar navbar-expand-lg">
+    <nav class="container navbar navbar-expand-lg">
       <div class="container-fluid">
         <a class="navbar-brand overflow-hidden" href="{{ nav.homepage.url|url }}">
           <img src="{{ 'favicon.svg'|url }}" alt="{{ config.site_name }}" style="width:2rem;height:2rem;">
@@ -70,7 +70,7 @@
     </nav>
   </div>
 
-  <div class="container-fluid mb-footer">  
+  <div class="container mb-footer">  
     <div class="row g-0">
       <div class="col-md-9 col-lg-10 col-print-12 d-flex flex-column">
         <main id="main-content" tabindex="-1" class="px-2 px-lg-3 py-2">
@@ -163,8 +163,8 @@
     </div>
   </div>
 
-  <div id="footer" class="container-fluid fixed-bottom border-top bg-body-tertiary d-print-none">
-    <footer class="row g-0">
+  <div id="footer" class="fixed-bottom border-top bg-body-tertiary d-print-none">
+    <footer class="container g-0">
       <div class="col-12 small text-body-secondary text-center px-2 px-lg-3 py-3">
         {{ config.copyright }}
         {#- "Edit this page": a link to this page's Markdown file on GitHub.
