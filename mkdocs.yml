@@ -3,43 +3,54 @@ site_url: https://k33b0.github.io/guide/
 site_dir: _site
 site_author: /ˈkiː.bɔːrd/ (@k33b0)
 copyright: >-
-  Copyright <i class="fa">©</i> <span id="year">2026</span> /ˈkiː.bɔːrd/ (@k33b0).
-  Licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+  Copyright <i class="fa">©</i> <span id="year">2026</span> /ˈkiː.bɔːrd/ (@k33b0)
+  <i class="fa">·</i>
+  Licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
 site_description: >-
   One day I'll add a proper description.
-
-# ---- To review: standard MkDocs settings that were not set ----
-# # These are commented out. Set a real value, then remove the "#".
-# site_description: "??????????"    # Site summary for search engines (description tag).
-# repo_name: "??????????"           # Display name for repo_url, for example "k33b0/guide".
-# remote_branch: "??????????"       # Branch that "mkdocs gh-deploy" pushes to (default gh-pages).
-# remote_name: "??????????"         # Git remote that "mkdocs gh-deploy" pushes to (default origin).
-# repo_url: "??????????"            # URL of the repository (must be a URL).
-# edit_uri: "??????????"            # Path from repo_url to the docs, for "Edit this page" links. Without repo_url it must be a full URL.
-# edit_uri_template: "??????????"   # Alternative to edit_uri. Do not set both.
-# docs_dir: "??????????"            # Markdown folder (default docs). Must exist.
-# dev_addr: "??????????"            # Address for "mkdocs serve", e.g. 127.0.0.1:8000.
-# use_directory_urls: "??????????"  # true: /page1/  false: /page1.html (true or false).
-# strict: "??????????"              # true: warnings stop the build (true or false).
-# nav: "??????????"                 # Sidebar order as a list. Replaces automatic order.
-# exclude_docs: "??????????"        # File patterns in docs/ that are not built at all.
-# draft_docs: "??????????"          # File patterns built by "serve" only, not "build".
-# not_in_nav: "??????????"          # File patterns that need no nav entry (no INFO note).
-# extra_css: "??????????"           # List of extra stylesheets in docs/.
-# extra_javascript: "??????????"    # List of extra scripts in docs/.
-# extra_templates: "??????????"     # List of extra templates in docs/ to render.
-# markdown_extensions: "??????????" # List of Python-Markdown extensions.
-# watch: "??????????"               # List of extra paths that "mkdocs serve" watches.
-# validation: "??????????"          # Which link problems are warnings (a mapping).
-# ---- End of settings to review ----
-
+# The GitHub repository, for the footer links: the repository itself, and
+# "Edit this page". edit_uri is the path from repo_url to the docs folder on
+# the main branch (MkDocs's default for GitHub would be the master branch).
+repo_url: https://github.com/k33b0/guide
+repo_name: k33b0/guide
+edit_uri: edit/main/docs/
+use_directory_urls: true
+# draft_docs: __*
+# not_in_nav: _*
 theme:
   name: null
   custom_dir: theme
   locale: en
   static_templates:
     - 404.html
-plugins: []
+  # The search plugin only writes search/search_index.json. Without this, it
+  # would also add its own lunr search script to every page. This theme will
+  # search the index with Fuse.js instead (extra: js: fuse), in theme/js/search.js.
+  search_index_only: true
+  # Builds theme/search.html as search.html: the search page that Enter in a
+  # search field goes to.
+  include_search_page: true
+plugins:
+  # Built-in MkDocs plugin: writes search/search_index.json with the text of
+  # every page, split into sections by heading.
+  - search
+markdown_extensions:
+  - admonition
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.tilde
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.caret
+  - pymdownx.details  
+  - footnotes
+  - meta
+  - pymdownx.tasklist
+  # permalink: adds a link at the end of each heading, so readers can copy a
+  # link to that section. "" means the link has no text: scss/_toc.scss draws
+  # a Font Awesome paragraph icon in it instead.
+  - toc:
+      permalink: ""
 hooks:
   - mkdocs_hooks.py
 extra:

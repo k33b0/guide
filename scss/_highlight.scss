@@ -1,0 +1,198 @@
+// Code blocks: the "pymdownx.highlight" and "pymdownx.superfences" extensions
+// in mkdocs.yml. A ``` code block becomes:
+//   <div class="highlight"><pre><span></span><code>...</code></pre></div>
+// Pygments wraps each part of the code in a <span> with a short class:
+// .k for a keyword, .s for a string, and so on.
+
+// append() below is one of Sass's global list functions. No @use is
+// needed (or used): this project stays on Sass 1.78.0, see scss/markdown.scss.
+
+// ===== The box =====
+// Written by hand. Pygments only sets a background color on .highlight, so
+// this adds the padding, rounded corners and spacing, to match the note boxes
+// and tables.
+.highlight {
+  margin-bottom: 1rem;
+  border-radius: var(--bs-border-radius);
+
+  // The <pre> inside: room between the code and the edge of the box. Its own
+  // bottom margin is removed, because the box above already has one.
+  // Bootstrap already makes <pre> scroll sideways when a line is too long.
+  pre {
+    padding: 0.75rem 1rem;
+    margin-bottom: 0;
+  }
+}
+
+// ===== The colors =====
+// Each map below says which color (and bold or italic) each kind of code gets.
+// Keys are lists of Pygments class names that share the same style, so each
+// style is written once: ("s2" "si" "sx"): (color: #A5D6FF) becomes
+//   .highlight .s2, .highlight .si, .highlight .sx { color: #A5D6FF }
+// The comment above each line gives the full names of those classes.
+//
+// The values come from two Pygments styles: "default" (light) and
+// "github-dark" (dark). Pygments' line-number rules are left out, because
+// this theme does not show line numbers.
+
+// ----- Light: Pygments "default" style -----
+$highlight-light-base: (background: #f8f8f8);
+$highlight-light-tokens: (
+  // Highlighted line
+  ("hll"): (background-color: #ffffcc),
+  // Comment, Comment.Hashbang, Comment.Multiline, Comment.PreprocFile, Comment.Single, Comment.Special
+  ("c" "ch" "cm" "cpf" "c1" "cs"): (color: #3D7B7B, font-style: italic),
+  // Error
+  ("err"): (border: 1px solid #F00),
+  // Keyword, Keyword.Constant, Keyword.Declaration, Keyword.Namespace, Keyword.Reserved, Name.Tag
+  ("k" "kc" "kd" "kn" "kr" "nt"): (color: #008000, font-weight: bold),
+  // Operator, Literal.Number, Literal.Number.Bin, Literal.Number.Float, Literal.Number.Hex, Literal.Number.Integer, Literal.Number.Oct, Literal.Number.Integer.Long
+  ("o" "m" "mb" "mf" "mh" "mi" "mo" "il"): (color: #666),
+  // Comment.Preproc
+  ("cp"): (color: #9C6500),
+  // Generic.Deleted
+  ("gd"): (color: #A00000),
+  // Generic.Emph
+  ("ge"): (font-style: italic),
+  // Generic.EmphStrong
+  ("ges"): (font-weight: bold, font-style: italic),
+  // Generic.Error
+  ("gr"): (color: #E40000),
+  // Generic.Heading, Generic.Prompt
+  ("gh" "gp"): (color: #000080, font-weight: bold),
+  // Generic.Inserted
+  ("gi"): (color: #008400),
+  // Generic.Output
+  ("go"): (color: #717171),
+  // Generic.Strong
+  ("gs"): (font-weight: bold),
+  // Generic.Subheading
+  ("gu"): (color: #800080, font-weight: bold),
+  // Generic.Traceback
+  ("gt"): (color: #04D),
+  // Keyword.Pseudo, Name.Builtin, Literal.String.Other, Name.Builtin.Pseudo
+  ("kp" "nb" "sx" "bp"): (color: #008000),
+  // Keyword.Type
+  ("kt"): (color: #B00040),
+  // Literal.String, Literal.String.Affix, Literal.String.Backtick, Literal.String.Char, Literal.String.Delimiter, Literal.String.Double, Literal.String.Heredoc, Literal.String.Single
+  ("s" "sa" "sb" "sc" "dl" "s2" "sh" "s1"): (color: #BA2121),
+  // Name.Attribute
+  ("na"): (color: #687822),
+  // Name.Class, Name.Namespace
+  ("nc" "nn"): (color: #00F, font-weight: bold),
+  // Name.Constant
+  ("no"): (color: #800),
+  // Name.Decorator
+  ("nd"): (color: #A2F),
+  // Name.Entity
+  ("ni"): (color: #717171, font-weight: bold),
+  // Name.Exception
+  ("ne"): (color: #CB3F38, font-weight: bold),
+  // Name.Function, Name.Function.Magic
+  ("nf" "fm"): (color: #00F),
+  // Name.Label
+  ("nl"): (color: #767600),
+  // Name.Variable, Literal.String.Symbol, Name.Variable.Class, Name.Variable.Global, Name.Variable.Instance, Name.Variable.Magic
+  ("nv" "ss" "vc" "vg" "vi" "vm"): (color: #19177C),
+  // Operator.Word
+  ("ow"): (color: #A2F, font-weight: bold),
+  // Text.Whitespace
+  ("w"): (color: #BBB),
+  // Literal.String.Doc
+  ("sd"): (color: #BA2121, font-style: italic),
+  // Literal.String.Escape
+  ("se"): (color: #AA5D1F, font-weight: bold),
+  // Literal.String.Interpol
+  ("si"): (color: #A45A77, font-weight: bold),
+  // Literal.String.Regex
+  ("sr"): (color: #A45A77),
+);
+
+// ----- Dark: Pygments "github-dark" style -----
+$highlight-dark-base: (background: #0d1117, color: #E6EDF3);
+$highlight-dark-tokens: (
+  // Highlighted line
+  ("hll"): (background-color: #6e7681),
+  // Comment, Comment.Hashbang, Comment.Multiline, Comment.PreprocFile, Comment.Single
+  ("c" "ch" "cm" "cpf" "c1"): (color: #8B949E, font-style: italic),
+  // Error
+  ("err"): (color: #F85149),
+  // Escape, Generic, Name, Other, Punctuation, Name.Attribute, Name.Builtin, Name.Other, Punctuation.Marker, Name.Builtin.Pseudo
+  ("esc" "g" "n" "x" "p" "na" "nb" "nx" "pm" "bp"): (color: #E6EDF3),
+  // Keyword, Generic.Traceback, Keyword.Declaration, Keyword.Namespace, Keyword.Reserved, Keyword.Type, Name.Namespace
+  ("k" "gt" "kd" "kn" "kr" "kt" "nn"): (color: #FF7B72),
+  // Literal, Literal.Number, Literal.String, Literal.Number.Bin, Literal.Number.Float, Literal.Number.Hex, Literal.Number.Integer, Literal.Number.Oct, Literal.String.Backtick, Literal.String.Char, Literal.String.Doc, Literal.String.Double, Literal.String.Interpol, Literal.String.Other, Literal.String.Single, Literal.String.Symbol, Literal.Number.Integer.Long
+  ("l" "m" "s" "mb" "mf" "mh" "mi" "mo" "sb" "sc" "sd" "s2" "si" "sx" "s1" "ss" "il"): (color: #A5D6FF),
+  // Operator, Operator.Word
+  ("o" "ow"): (color: #FF7B72, font-weight: bold),
+  // Comment.Preproc, Comment.Special
+  ("cp" "cs"): (color: #8B949E, font-weight: bold, font-style: italic),
+  // Generic.Deleted
+  ("gd"): (color: #FFA198, background-color: #490202),
+  // Generic.Emph
+  ("ge"): (color: #E6EDF3, font-style: italic),
+  // Generic.EmphStrong
+  ("ges"): (color: #E6EDF3, font-weight: bold, font-style: italic),
+  // Generic.Error
+  ("gr"): (color: #FFA198),
+  // Generic.Heading, Name.Constant, Name.Label
+  ("gh" "no" "nl"): (color: #79C0FF, font-weight: bold),
+  // Generic.Inserted
+  ("gi"): (color: #56D364, background-color: #0F5323),
+  // Generic.Output, Generic.Prompt
+  ("go" "gp"): (color: #8B949E),
+  // Generic.Strong
+  ("gs"): (color: #E6EDF3, font-weight: bold),
+  // Generic.Subheading, Keyword.Constant, Keyword.Pseudo, Literal.Date, Name.Property, Name.Variable, Literal.String.Affix, Literal.String.Delimiter, Literal.String.Escape, Literal.String.Heredoc, Literal.String.Regex, Name.Variable.Class, Name.Variable.Global, Name.Variable.Instance, Name.Variable.Magic
+  ("gu" "kc" "kp" "ld" "py" "nv" "sa" "dl" "se" "sh" "sr" "vc" "vg" "vi" "vm"): (color: #79C0FF),
+  // g-Underline
+  ("g-Underline"): (color: #E6EDF3, text-decoration: underline),
+  // Name.Class, Name.Exception
+  ("nc" "ne"): (color: #F0883E, font-weight: bold),
+  // Name.Decorator, Name.Function, Name.Function.Magic
+  ("nd" "nf" "fm"): (color: #D2A8FF, font-weight: bold),
+  // Name.Entity
+  ("ni"): (color: #FFA657),
+  // Name.Tag
+  ("nt"): (color: #7EE787),
+  // Text.Whitespace
+  ("w"): (color: #6E7681),
+);
+
+// Writes the rules for one style: the box background ($base) and one rule
+// per group of classes ($tokens).
+@mixin highlight-colors($base, $tokens) {
+  .highlight {
+    @each $property, $value in $base {
+      #{$property}: $value;
+    }
+  }
+
+  @each $classes, $declarations in $tokens {
+    // Build the selector list: ".highlight .s2", ".highlight .si", ...
+    // "comma" makes append() separate the selectors with commas.
+    $selector: ();
+    @each $class in $classes {
+      $selector: append($selector, ".highlight .#{$class}", comma);
+    }
+
+    #{$selector} {
+      @each $property, $value in $declarations {
+        #{$property}: $value;
+      }
+    }
+  }
+}
+
+// Each style only applies in its own mode. color-mode() is Bootstrap's mixin
+// (see scss/_bootstrap.scss). It wraps the rules in
+// @media (prefers-color-scheme: light) or (prefers-color-scheme: dark).
+// Keeping the two apart means nothing from the light style (for example bold
+// keywords) carries over into dark mode.
+@include color-mode(light) {
+  @include highlight-colors($highlight-light-base, $highlight-light-tokens);
+}
+
+@include color-mode(dark) {
+  @include highlight-colors($highlight-dark-base, $highlight-dark-tokens);
+}

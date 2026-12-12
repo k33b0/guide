@@ -1,0 +1,23 @@
+// Styles for the HTML that Markdown produces, one partial file per extension
+// in "markdown_extensions:" (mkdocs.yml). Compiled to _build/css/markdown.css
+// and loaded by theme/main.html.
+//
+// Files whose names start with "_" are partials: Sass does not compile them on
+// their own, only through the @import lines below. So all of them end up in this
+// one CSS file, and the page needs only one <link>.
+// To style another extension: add scss/_name.scss and an @import line here.
+//
+// Why @import and not @use: this project pins Sass 1.78.0 (package.json),
+// the version that Bootstrap 5 is built with. Bootstrap's SCSS uses @import,
+// so this file does the same. Newer Sass versions mark @import as deprecated.
+
+// Bootstrap's color-mode() mixin (light and dark mode), used by the partials
+// below. See scss/_bootstrap.scss. It must come first.
+@import "bootstrap";
+
+@import "tables";
+@import "images";
+@import "admonition";
+@import "highlight";
+@import "pymdownx";
+@import "toc";

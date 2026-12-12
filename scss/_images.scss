@@ -1,0 +1,14 @@
+// Images in the page content.
+//
+// This Markdown:
+//   ![The finished PCB](pcb.jpg)
+// becomes a plain <img> with no class. Bootstrap only makes images fit the
+// screen when they have class="img-fluid". So every image in the page
+// content (<main>) gets the same rules through Bootstrap's own img-fluid()
+// mixin, the one Bootstrap builds .img-fluid from (see scss/_bootstrap.scss).
+// It sets max-width: 100% (never wider than the column; small images keep
+// their size) and height: auto (the image keeps its shape as it shrinks).
+
+main img {
+  @include img-fluid;
+}

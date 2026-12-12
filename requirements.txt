@@ -1,0 +1,5 @@
+# Python packages for building the site. Used by "npm run setup" (local)
+# and by .github/workflows/pages.yml (GitHub Pages).
+mkdocs
+pymdown-extensions
+pygments

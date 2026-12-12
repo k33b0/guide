@@ -1,7 +1,4 @@
 <!DOCTYPE html>
-{#- lang: the page language, from "theme: locale:" in mkdocs.yml (a standard
-    MkDocs setting). Screen readers use it to pick a voice, and browsers use it
-    for spelling, hyphenation and translation offers. #}
 <html lang="{{ config.theme.locale | default('en') }}">
 <head>
   <meta charset="utf-8">
@@ -12,71 +9,79 @@
   <meta name="description" content="{{ description | e }}">
   {%- endif %}
 
-  {#- Author: "site_author:" from mkdocs.yml (a standard MkDocs setting). #}
   {%- if config.site_author %}
   <meta name="author" content="{{ config.site_author | e }}">
   {%- endif %}
 
-  {#- Canonical URL: the one official address of this page. It tells search
-      engines which address to list when a page can be reached in more than one
-      way (for example with and without "index.html"). MkDocs builds it from
-      "site_url:" in mkdocs.yml. The 404 page has no page, so no tag. #}
   {%- if page and page.canonical_url %}
   <link rel="canonical" href="{{ page.canonical_url }}">
   {%- endif %}
   <title>{% if page and page.title %}{{ page.title }} | {% endif %}{{ config.site_name }}</title>
-  {#- Browser tab icon: docs/favicon.svg. type tells the browser it is an SVG. #}
   <link rel="icon" href="{{ 'favicon.svg'|url }}" type="image/svg+xml">
   {%- for lib in config.extra.css.values() %}
   <link rel="stylesheet" href="{{ lib.url }}" integrity="{{ lib.hash }}" crossorigin="anonymous">
   {%- endfor %}
 
-  {#- Our own styles. Loaded after Bootstrap so they can override it. #}
   <link rel="stylesheet" href="{{ 'css/theme.css'|url }}">
+  <link rel="stylesheet" href="{{ 'css/markdown.css'|url }}">
 
-  {#- Any extra stylesheets from "extra_css:" in mkdocs.yml (a standard MkDocs setting). #}
   {%- for css in config.extra_css %}
   <link rel="stylesheet" href="{{ css|url }}">
   {%- endfor %}
+
+  <script type="importmap">
+    {"integrity": { {%- for lib in config.extra.js.values() if lib.url.endswith('.mjs') %}
+      {{ lib.url | tojson }}: {{ lib.hash | tojson }}{{ "," if not loop.last }}
+    {%- endfor %} }}
+  </script>
 </head>
-<body>
-  <div class="container-fluid mb-footer">
-    <div class="row g-0 bg-theme text-theme">
-      <div class="col-md-3 col-lg-2 text-truncate">
-        <nav class="navbar px-2 px-lg-3">
-          <a class="navbar-brand overflow-hidden mw-100 me-0" href="{{ nav.homepage.url|url }}">
-            <img src="{{ 'favicon.svg'|url }}" alt="{{ config.site_name }}" width="32" height="32">
-          </a>
-        </nav>
+<body data-search-fuse="{{ config.extra.js.fuse.url }}"
+      data-search-index="{{ 'search/search_index.json'|url }}"
+      data-search-base="{{ base_url }}"
+      data-search-page="{{ 'search.html'|url }}">
+
+  <a class="visually-hidden-focusable position-absolute z-3 m-2 btn btn-light btn-sm" href="#main-content">Skip to content</a>
+
+  <div class="container-fluid bg-theme text-theme d-print-none">
+
+    <nav class="navbar navbar-expand-lg">
+      <div class="container-fluid">
+        <a class="navbar-brand overflow-hidden" href="{{ nav.homepage.url|url }}">
+          <img src="{{ 'favicon.svg'|url }}" alt="{{ config.site_name }}" style="width:2rem;height:2rem;">
+          <span class="ms-sm-1 ms-md-3 text-truncate __d-none __d-md-inline">{{ config.site_name }}</span>
+        </a>
+        <a class="btn btn-sm d-md-none ms-auto me-3 text-reset" href="#sidebar" title="Navigation">
+          <i class="fa-regular fa-compass fa-lg" aria-hidden="true"></i><span class="visually-hidden">Navigation</span>
+        </a>
+        <button class="btn btn-sm d-lg-none text-reset" type="button" data-bs-toggle="collapse" data-bs-target="#navbarToggler" aria-controls="navbarToggler" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="fa-solid fa-ellipsis-vertical fa-lg" aria-hidden="true"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarToggler">
+          {%- block navsearch %}
+          <form id="search_form" class="d-flex ms-auto" role="search" method="get" action="{{ 'search.html'|url }}">
+            <div class="position-relative">
+              <i class="fa-solid fa-magnifying-glass position-absolute top-50 start-0 translate-middle-y ms-2 text-body-secondary pe-none" aria-hidden="true"></i>
+              <input id="search_input" class="form-control form-control-sm search-input" type="search" name="q" required placeholder="Search..." aria-label="Search" autocomplete="off">
+            </div>
+          </form>
+          {%- endblock %}
+        </div>
       </div>
-      <div class="col-md-9 col-lg-10">
-        <nav class="navbar navbar-expand-md px-2 px-lg-3">
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topbar-content" aria-controls="topbar-content" aria-expanded="false" aria-label="Toggle search">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="topbar-content">
-            <span class="navbar-brand text-reset text-truncate d-none d-md-block">{{ config.site_name }}</span>
-            <!--
-            <form class="d-flex ms-auto" role="search">
-              <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-              <button class="btn btn-outline-success" type="submit">Search</button>
-            </form>
-            -->
-          </div>
-        </nav>
-      </div>
-    </div>
-    <div class="row g-0 d">
-      <div class="col-md-9 col-lg-10 d-flex flex-column">
-        <main class="px-2 px-lg-3 py-2">
+    </nav>
+  </div>
+
+  <div class="container-fluid mb-footer">  
+    <div class="row g-0">
+      <div class="col-md-9 col-lg-10 col-print-12 d-flex flex-column">
+        <main id="main-content" tabindex="-1" class="px-2 px-lg-3 py-2">
           {%- if page and page.meta.heading %}
           <header class="mb-3">
             {{ page.meta.heading }}
           </header>
           {%- endif %}
           {%- if page and not page.is_homepage %}
-          <aside class="bg-body-secondary p-1 mb-2 rounded">
-            <nav aria-label="breadcrumb" class="d-print-none">
+          <aside class="bg-body-secondary p-1 mb-2 rounded d-print-none">
+            <nav aria-label="breadcrumb">
               <ol class="breadcrumb mb-0">
                 <li class="breadcrumb-item">
                   <a href="{{ nav.homepage.url|url }}"><i class="fa-solid fa-house" aria-hidden="true"></i><span class="visually-hidden">Home</span></a>
@@ -91,9 +96,9 @@
           {%- endif %}
           {% block content %}{{ page.content }}{% endblock %}
         </main>
-        <aside class="px-2 px-lg-3 py-2 mt-auto sticky-footer bg-body">
+        <aside class="px-2 px-lg-3 py-2 mt-auto sticky-footer bg-body d-print-none">
           {%- if page and (page.previous_page or page.next_page) %}
-          <nav class="d-flex justify-content-center gap-3 d-print-none" aria-label="Previous and next page">
+          <nav class="d-flex justify-content-center gap-3" aria-label="Previous and next page">
             {%- if page.previous_page %}
             <a class="btn btn-outline-secondary text-truncate" href="{{ page.previous_page.url|url }}" rel="prev">
               <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {{ page.previous_page.title }}
@@ -107,14 +112,16 @@
           </nav>
           {%- endif %}
         </aside>
+        <hr class="d-block d-md-none" />
       </div>
-      <div id="sidebar" class="col-md-3 col-lg-2 order-md-first align-self-start sticky-top">
+      <div id="sidebar" class="col-md-3 col-lg-2 order-md-first align-self-start sticky-top d-print-none">
         <aside class="px-2 px-lg-3 py-2">
+          <h6 class="d-md-none mt-1 mb-1 text-info"><i class="fa-regular fa-compass"></i> Navigation</h6>
           <ul class="nav flex-column flex-nowrap">
           {%- for item in nav recursive %}
             {%- if item.children %}
             <li class="nav-item">
-              <h6 class="sidebar-heading mt-1 mb-1 text-body-secondary">{{ item.title }}</h6>
+              <h6 class="mt-1 mb-1 text-body-secondary">{{ item.title }}</h6>
               <ul class="nav flex-column flex-nowrap ps-2">
                 {{- loop(item.children) }}
               </ul>
@@ -155,19 +162,34 @@
       </div>
     </div>
   </div>
-  <div id="footer" class="container-fluid fixed-bottom bg-body border-top bg-body-tertiary">
+
+  <div id="footer" class="container-fluid fixed-bottom border-top bg-body-tertiary d-print-none">
     <footer class="row g-0">
       <div class="col-12 small text-body-secondary text-center px-2 px-lg-3 py-3">
         {{ config.copyright }}
+        {#- "Edit this page": a link to this page's Markdown file on GitHub.
+            MkDocs builds page.edit_url from "repo_url:" and "edit_uri:" in
+            mkdocs.yml. Without them (and on pages with no Markdown file, such as
+            the 404 and search pages) there is no link. #}
+        {%- if page and page.edit_url %}
+        <i class="fa">·</i> <a href="{{ page.edit_url }}" title="Edit this page"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i><span class="visually-hidden">Edit this page</span></a>
+        {%- endif %}
+        {#- The repository on GitHub: "repo_url:" in mkdocs.yml. The tooltip and
+            the screen-reader text use "repo_name:", or "Source" without it. #}
+        {%- if config.repo_url %}
+        <i class="fa">·</i> <a href="{{ config.repo_url }}" title="{{ config.repo_name or 'Source' }}"><i class="fa-brands fa-github-alt" aria-hidden="true"></i><span class="visually-hidden">{{ config.repo_name or 'Source' }}</span></a>
+        {%- endif %}
       </div>
     </footer>
   </div>
 
   {#- ----------------------------------------------------------------------- #}
 
-  {%- for lib in config.extra.js.values() %}
-  <script src="{{ lib.url }}" integrity="{{ lib.hash }}" crossorigin="anonymous"{% if lib.url.endswith('.mjs') %} type="module"{% endif %}></script>
+  {%- for lib in config.extra.js.values() if not lib.url.endswith('.mjs') %}
+  <script src="{{ lib.url }}" integrity="{{ lib.hash }}" crossorigin="anonymous"></script>
   {%- endfor %}
+
+  <script src="{{ 'js/search.js'|url }}"></script>
 
   {%- for script in config.extra_javascript %}
   {{ script|script_tag }}
@@ -194,12 +216,21 @@
       observer.observe(footer);
       addEventListener("resize", fit);
 
+      // wrap tables in <div class="table-responsive">
+      for (const table of document.querySelectorAll("main table:not([class])")) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "table-responsive";
+        table.before(wrapper);       // put the empty wrapper where the table is,
+        wrapper.append(table);       // then move the table into it.
+      }
+
       // copyright year
       const span = document.getElementById("year");
-      if (!span) return;
-      const since = parseInt(span.textContent, 10);
-      const now = new Date().getFullYear();
-      if (now > since) span.textContent = since + "–" + now;
+      if (span) {
+        const since = parseInt(span.textContent, 10);
+        const now = new Date().getFullYear();
+        if (now > since) span.textContent = since + "–" + now;
+      }
     })();
   </script>
 </body>

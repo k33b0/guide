@@ -1,6 +1,12 @@
 // Bootstrap CSS loads from the CDN (see extra: in mkdocs.yml).
 // Only site styles go here. Bootstrap's CSS variables (--bs-*) are available.
 
+// Bootstrap's color-mode() mixin (light and dark mode). See scss/_bootstrap.scss.
+@import "bootstrap";
+
+// Search field, search box and search page.
+@import "search";
+
 .debug {
   outline: 1px dashed red;
   > .debug {
@@ -28,6 +34,17 @@ $topbar-height: 3.5rem;
   color: var(--bs-body-bg);
 }
 
+// Dark mode. color-mode(dark) wraps these rules in
+// @media (prefers-color-scheme: dark) { ... }.
+// In dark mode --bs-body-bg is dark, so text on the primary bars would be dark
+// too. Use Bootstrap's light color instead, so the text stays bright.
+@include color-mode(dark) {
+  .text-theme {
+    color: var(--bs-light);
+  }
+}
+
+
 // Bottom margin as tall as the fixed footer, so the end of the page is not
 // hidden behind it. The script at the bottom of theme/main.html measures the
 // footer and sets --footer-height. 4rem is used until the script has run.
@@ -43,4 +60,22 @@ $topbar-height: 3.5rem;
   position: sticky;
   bottom: var(--footer-height, 4rem);
   z-index: 1020;
+}
+
+// Full width when printing. Bootstrap's grid has no print breakpoint, so this
+// is our own "col-print-12", with the same two properties as Bootstrap's col-12.
+// Used on the content column in theme/main.html: on screen it is col-md-9 /
+// col-lg-10 (beside the sidebar), on paper it takes the whole page width.
+@media print {
+  .col-print-12 {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin-bottom: 1rem;
+}
+h2, h3, h4, h5, h6 {
+  margin-top: 2rem;
 }

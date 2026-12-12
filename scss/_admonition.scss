@@ -1,0 +1,117 @@
+// Note and warning boxes (the "admonition" extension in mkdocs.yml).
+//
+// This Markdown:
+//   !!! warning "Check the USB port"
+//       Measure twice.
+// becomes:
+//   <div class="admonition warning">
+//     <p class="admonition-title">Check the USB port</p>
+//     <p>Measure twice.</p>
+//   </div>
+// The word after "!!!" (here "warning") becomes a class on the box.
+//
+// The boxes reuse Bootstrap's alert colors (the --bs-*-subtle variables), so
+// they look like Bootstrap alerts and change with light and dark mode.
+// Each title gets a Font Awesome icon (Font Awesome loads from the CDN).
+
+// nth() and append() below are Sass's global list functions. No @use is
+// needed (or used): this project stays on Sass 1.78.0, see scss/markdown.scss.
+
+// Each group of box types: (names, Bootstrap color, Font Awesome icon code).
+// The names in a group are aliases: "!!! seealso" looks the same as "!!! note".
+// The groups follow the list in Material for MkDocs.
+// A type that is not listed here (for example "!!! example") gets the
+// neutral "secondary" color and the circle-info icon.
+// Colors can be: primary, secondary, success, danger, warning, info, light, dark
+// Icon codes: search fontawesome.com/icons, open an icon, and copy its
+// "Unicode" value, for example f05a. Only free "solid" icons work here.
+$admonition-types: (
+  note:     ((note, seealso),                secondary, "\f304"),  // pen
+  summary:  ((summary, tldr),                info,      "\f46d"),  // clipboard-list
+  info:     ((info, todo),                   info,      "\f05a"),  // circle-info
+  tip:      ((tip, hint, important),         success,   "\f0eb"),  // lightbulb
+  success:  ((success, check, done),         success,   "\f00c"),  // check
+  question: ((question, help, faq),          info,      "\f059"),  // circle-question
+  warning:  ((warning, caution, attention),  warning,   "\f071"),  // triangle-exclamation
+  failure:  ((failure, fail, missing),       danger,    "\f00d"),  // xmark
+  danger:   ((danger, error),                danger,    "\f0e7"),  // bolt
+  bug:      ((bug,),                         danger,    "\f188"),  // bug
+  quote:    ((quote, cite),                  secondary, "\f10d"),  // quote-left
+);
+
+// Icon size and the gap after it. The text paragraphs are indented by both
+// together, so they line up with the title text after the icon.
+$admonition-icon-width: 1.25em;
+$admonition-icon-gap: 0.4em;
+
+// The box: padding, a border, rounded corners, and the neutral colors.
+.admonition {
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border: var(--bs-border-width) solid var(--bs-secondary-border-subtle);
+  border-radius: var(--bs-border-radius);
+  background-color: var(--bs-secondary-bg-subtle);
+  color: var(--bs-secondary-text-emphasis);
+
+  // No extra space under the last paragraph inside the box.
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  // Text paragraphs (every <p> except the title): indent them by the icon's
+  // width plus the gap, so they start where the title text starts.
+  > p:not(.admonition-title) {
+    margin-left: $admonition-icon-width + $admonition-icon-gap;
+  }
+}
+
+// The title line ("Check the USB port", or the type name when there is no title).
+.admonition-title {
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+
+  // The icon, drawn in front of the title text with the ::before pseudo-element.
+  // --fa-font-solid is Font Awesome's own shorthand for its solid icon font.
+  // "content" is the icon's character in that font: here the default icon,
+  // circle-info. The rules below change it for each type.
+  // The icon takes the text color, so it matches the box.
+  // inline-block + width: every icon takes exactly the same space, even if
+  // its shape is narrower, and text-align centers it in that space. That
+  // fixed width is what lets the paragraphs below line up with the title text.
+  &::before {
+    font: var(--fa-font-solid);
+    content: "\f05a";
+    display: inline-block;
+    width: $admonition-icon-width;
+    text-align: center;
+    margin-right: $admonition-icon-gap;
+  }
+}
+
+// One rule per group in the table above, with all of the group's names in one
+// selector list. For the "note" group this produces:
+//   .admonition.note, .admonition.seealso { background-color: ...; ... }
+//   .admonition.note > .admonition-title::before,
+//   .admonition.seealso > .admonition-title::before { content: "\f304"; }
+@each $group, $settings in $admonition-types {
+  $names: nth($settings, 1);
+  $color: nth($settings, 2);
+  $icon: nth($settings, 3);
+
+  // Build the selector list: ".admonition.note", ".admonition.seealso", ...
+  // "comma" makes append() separate the selectors with commas.
+  $selector: ();
+  @each $name in $names {
+    $selector: append($selector, ".admonition.#{$name}", comma);
+  }
+
+  #{$selector} {
+    background-color: var(--bs-#{$color}-bg-subtle);
+    border-color: var(--bs-#{$color}-border-subtle);
+    color: var(--bs-#{$color}-text-emphasis);
+
+    > .admonition-title::before {
+      content: $icon;
+    }
+  }
+}

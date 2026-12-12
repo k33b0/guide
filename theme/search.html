@@ -1,0 +1,61 @@
+{% extends "main.html" %}
+{#- The search page (search.html at the site root). Pressing Enter in a search
+    field comes here with the search in the address: search.html?q=switch
+
+    MkDocs builds this page because of "include_search_page: true" under
+    "theme:" in mkdocs.yml. It uses the same layout as every other page
+    (main.html), and only replaces two blocks:
+      navsearch : empty, so the navbar has no second search field here.
+      content   : the search field and the results.
+
+    The search itself is in theme/js/search.js (siteSearch). That script loads
+    at the end of the page, so the code below waits for DOMContentLoaded. #}
+
+{% block navsearch %}{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Search</h1>
+<form class="mb-4 search-page-form" role="search" method="get">
+  {#- input-group + input-group-text: the search icon in a box in front of the field. #}
+  <div class="input-group">
+    <span class="input-group-text"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+    <input id="search_query" class="form-control" type="search" name="q" required placeholder="Search..." aria-label="Search" autocomplete="off" autofocus>
+  </div>
+</form>
+<p id="search_status" class="text-body-secondary"></p>
+<ul id="search_results" class="list-unstyled"></ul>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const input = document.getElementById("search_query");
+    const status = document.getElementById("search_status");
+    const results = document.getElementById("search_results");
+
+    // Start with the search from the address, for example ?q=switch.
+    input.value = (new URLSearchParams(location.search).get("q") || "").trim();
+
+    function render() {
+      const q = input.value.trim();
+      // Keep the search in the address, so a reload or a shared link shows the same results.
+      history.replaceState(null, "", q ? "?q=" + encodeURIComponent(q) : location.pathname);
+      if (!q) {
+        results.replaceChildren();
+        status.textContent = "";
+        return;
+      }
+      const n = siteSearch.show(q, results);
+      if (n === null) { status.textContent = "Loading..."; return; }
+      status.textContent = n + (n === 1 ? " result" : " results") + ' for "' + q + '"';
+    }
+
+    input.addEventListener("input", render);
+    // Enter: update the results here instead of reloading the page.
+    input.form.addEventListener("submit", (e) => { e.preventDefault(); render(); });
+    render();
+    siteSearch.load().then(render, (err) => {
+      status.textContent = "Search is not available right now.";
+      console.error(err);
+    });
+  });
+</script>
+{% endblock %}
