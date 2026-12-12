@@ -1,0 +1,58 @@
+// Tables (the "tables" extension, which MkDocs always turns on).
+//
+// This Markdown:
+//   | Switch | Force |
+//   |--------|-------|
+//   | Red    | 45 g  |
+// becomes a plain <table> with <thead> and <tbody>, and no classes.
+// Bootstrap only styles tables that have class="table", so the rules below
+// copy Bootstrap 5.3.9's .table rules (from bootstrap/dist/css/bootstrap.css,
+// the same version as the Bootlace stylesheet on the CDN) onto plain tables.
+//
+// Which tables: "main table:not([class])" means tables inside the page
+// content (<main>) that have no class. A table that already has a class is
+// left alone, for example the line-number table from pymdownx.highlight.
+
+main table:not([class]) {
+  // Bootstrap's table variables, with Bootstrap's values. Its other table
+  // rules read these, and you can change one here to restyle every table.
+  --bs-table-color-type: initial;
+  --bs-table-bg-type: initial;
+  --bs-table-color-state: initial;
+  --bs-table-bg-state: initial;
+  --bs-table-color: var(--bs-emphasis-color);
+  --bs-table-bg: var(--bs-body-bg);
+  --bs-table-border-color: var(--bs-border-color);
+  --bs-table-accent-bg: transparent;
+  --bs-table-striped-color: var(--bs-emphasis-color);
+  --bs-table-striped-bg: rgba(var(--bs-emphasis-color-rgb), 0.05);
+  --bs-table-active-color: var(--bs-emphasis-color);
+  --bs-table-active-bg: rgba(var(--bs-emphasis-color-rgb), 0.1);
+  --bs-table-hover-color: var(--bs-emphasis-color);
+  --bs-table-hover-bg: rgba(var(--bs-emphasis-color-rgb), 0.075);
+  width: 100%;
+  margin-bottom: 1rem;
+  vertical-align: top;
+  border-color: var(--bs-table-border-color);
+
+  // Every cell (<th> and <td>): padding, colors, and a line under each row.
+  // "> :not(caption) > * > *" means: table > thead/tbody > tr > th/td.
+  // The box-shadow paints the stripe, hover and state colors over the cell
+  // background, the same way Bootstrap does.
+  > :not(caption) > * > * {
+    padding: 0.5rem 0.5rem;
+    color: var(--bs-table-color-state, var(--bs-table-color-type, var(--bs-table-color)));
+    background-color: var(--bs-table-bg);
+    border-bottom-width: var(--bs-border-width);
+    box-shadow: inset 0 0 0 9999px var(--bs-table-bg-state, var(--bs-table-bg-type, var(--bs-table-accent-bg)));
+  }
+
+  // Body cells line up at the top, header cells at the bottom.
+  > tbody {
+    vertical-align: inherit;
+  }
+
+  > thead {
+    vertical-align: bottom;
+  }
+}

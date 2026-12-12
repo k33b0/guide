@@ -1,3 +1,82 @@
 site_name: What? Another Keyboard Guide!
 site_url: https://k33b0.github.io/guide/
 site_dir: _site
+site_author: /ˈkiː.bɔːrd/ (@k33b0)
+copyright: >-
+  Copyright <i class="fa">©</i> <span id="year">2026</span> /ˈkiː.bɔːrd/ (@k33b0)
+  <i class="fa">·</i>
+  Licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+site_description: >-
+  One day I'll add a proper description.
+# The GitHub repository, for the footer links: the repository itself, and
+# "Edit this page". edit_uri is the path from repo_url to the docs folder on
+# the main branch (MkDocs's default for GitHub would be the master branch).
+repo_url: https://github.com/k33b0/guide
+repo_name: k33b0/guide
+edit_uri: edit/main/docs/
+use_directory_urls: true
+# draft_docs: __*
+# not_in_nav: _*
+theme:
+  name: null
+  custom_dir: theme
+  locale: en
+  static_templates:
+    - 404.html
+  # The search plugin only writes search/search_index.json. Without this, it
+  # would also add its own lunr search script to every page. This theme will
+  # search the index with Fuse.js instead (extra: js: fuse), in theme/js/search.js.
+  search_index_only: true
+  # Builds theme/search.html as search.html: the search page that Enter in a
+  # search field goes to.
+  include_search_page: true
+plugins:
+  # Built-in MkDocs plugin: writes search/search_index.json with the text of
+  # every page, split into sections by heading.
+  - search
+markdown_extensions:
+  - admonition
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.tilde
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.caret
+  - pymdownx.details  
+  - footnotes
+  - meta
+  - pymdownx.tasklist
+  # permalink: adds a link at the end of each heading, so readers can copy a
+  # link to that section. "" means the link has no text: scss/_toc.scss draws
+  # a Font Awesome paragraph icon in it instead.
+  - toc:
+      permalink: ""
+hooks:
+  - mkdocs_hooks.py
+extra:
+  sections:
+    1-pcb: PCB
+    2-firmware: Firmware
+    3-case: Case
+    3-case/1-sub: One one one
+    3-case/2-sub: Two two two
+  css:
+    bootstrap:
+      url: "https://cdn.jsdelivr.net/gh/silvinor/bootlace@5.3.9/dist/css/bootlace.min.css"
+      hash: "sha256-1taxrAixKslxeg3l6rizqeGPV/TqVJtYWpyRukODMFo="
+    fontawesome:
+      url: "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      hash: "sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks="
+  js:
+    popper:
+      # Popper JS v2
+      url: "https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+      hash: "sha256-whL0tQWoY1Ku1iskqPFvmZ+CHsvmRWx/PIoEvIeWh4I="
+    bootstrap:
+      # Bootstrap v5.3.9
+      url: https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js
+      hash: "sha256-rs98T2QguTYrysS3I/ILYXg1ufLcWwex6VpjAA4s62w="
+    fuse:
+      # Fuse.js v7.5.0, ES module only.
+      url: "https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.mjs"
+      hash: "sha256-WrUk0SSSuyM1aOlgAEbhqqliPTbr5olYkUT33Jsdpvc="

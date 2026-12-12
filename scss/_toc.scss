@@ -1,0 +1,38 @@
+// Heading links (the "toc" extension with 'permalink: ""' in mkdocs.yml).
+//
+// Each heading gets an empty link to itself at the end:
+//   <h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link"></a></h2>
+// Readers click it (or copy it) to get a link straight to that section.
+// Screen readers announce it by its title, "Permanent link".
+
+// The icon is hidden until you point at the heading, so it does not clutter
+// every heading. It keeps its space while hidden, so the heading text does
+// not move when it appears.
+.headerlink {
+  margin-left: 0.3em;
+  color: var(--bs-secondary-color);
+  text-decoration: none;
+  opacity: 0;
+
+  // The icon: Font Awesome's "paragraph" (¶), drawn inside the empty link.
+  // 0.6em: smaller than the heading text, so it does not compete with it.
+  &::before {
+    font: var(--fa-font-solid);
+    font-size: 0.6em;
+    content: "\f1dd";
+  }
+}
+
+// Show it when the mouse is over the heading, or when the link has keyboard
+// focus (Tab key), so keyboard users can see where they are.
+:is(h1, h2, h3, h4, h5, h6):hover > .headerlink,
+.headerlink:focus {
+  opacity: 1;
+}
+
+// Touch screens have no "pointing at": there, always show the icon.
+@media (hover: none) {
+  .headerlink {
+    opacity: 1;
+  }
+}

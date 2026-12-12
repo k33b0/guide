@@ -1,0 +1,19 @@
+// Bootstrap mixins used by this theme. Imported by scss/theme.scss and
+// scss/markdown.scss, which are compiled separately, so each one needs them.
+// Keeping them here sets them up in one place.
+//
+// Only mixin files are imported. A mixin outputs nothing until something
+// uses it with @include, so no Bootstrap CSS is added here: the Bootstrap
+// CSS itself comes from the CDN.
+
+// color-mode(): styles that differ in light and dark mode.
+// $color-mode-type tells the mixin how dark mode is switched on. The Bootlace
+// stylesheet from the CDN uses the computer's setting (prefers-color-scheme),
+// so we use "media-query" too. (Bootstrap's default, "data", would mean a
+// data-bs-theme="dark" attribute in the HTML instead.)
+$color-mode-type: media-query;
+@import "bootstrap/scss/mixins/color-mode";
+
+// img-fluid(): the rules behind Bootstrap's .img-fluid class (images that
+// shrink to fit their column).
+@import "bootstrap/scss/mixins/image";

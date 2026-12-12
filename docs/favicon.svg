@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg
+  viewBox="0 0 598 598"
+  xmlns="http://www.w3.org/2000/svg"
+  version="1.1"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  stroke="none"
+  stroke-width="0"
+  fill="none"
+  fill-rule="evenodd">
+  <style>
+    .h { fill: #678; }
+    @media (prefers-color-scheme: light) { .h { fill: #111; } }
+    @media (prefers-color-scheme: dark) { .h { fill: #eee; } }
+  </style>
+  <defs>
+    <rect id="k" width="64" height="64" rx="15" fill="#096" />
+  </defs>
+  <rect x="1" y="87" width="596" height="404" rx="52" class="h" />
+  <rect x="11" y="97" width="576" height="384" rx="45" fill="#069" />
+  <use xlink:href="#k" transform="translate(75, 161)" />
+  <use xlink:href="#k" transform="translate(171, 161)" />
+  <use xlink:href="#k" transform="translate(267, 161)" />
+  <use xlink:href="#k" transform="translate(363, 161)" />
+  <use xlink:href="#k" transform="translate(459, 161)" />
+  <use xlink:href="#k" transform="translate(123, 257)" />
+  <use xlink:href="#k" transform="translate(219, 257)" />
+  <use xlink:href="#k" transform="translate(315, 257)" />
+  <use xlink:href="#k" transform="translate(411, 257)" />
+  <use xlink:href="#k" transform="translate(75, 353)" />
+  <use xlink:href="#k" transform="translate(459, 353)" />
+  <rect x="171" y="353" width="256" height="64" rx="15" fill="#C50" />
+</svg>

@@ -1,0 +1,18 @@
+{
+  "private": true,
+  "scripts": {
+    "dev": "npm-run-all dev-*",
+    "dev-1": "npm run setup",
+    "dev-2": "npm run build",
+    "dev-3": "sh -c 'npm run css:watch & trap \"kill $! 2>/dev/null\" EXIT INT TERM; .venv/bin/mkdocs serve -a 127.0.0.1:4000 -w theme -w _build -w mkdocs_hooks.py'",
+    "setup": "test -x .venv/bin/python || python3 -m venv .venv; .venv/bin/pip install -q -r requirements.txt",
+    "build": "npm run css",
+    "css": "sass --load-path=node_modules --quiet-deps --style=compressed --no-source-map scss:_build/css",
+    "css:watch": "sass --load-path=node_modules --quiet-deps --watch scss:_build/css"
+  },
+  "devDependencies": {
+    "bootstrap": "^5.3.9",
+    "npm-run-all2": "^9.1.0",
+    "sass": "1.78.0"
+  }
+}

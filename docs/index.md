@@ -1,6 +1,10 @@
+---
+scripts:
+  - js/fake-count.js
+---
 # What? Another Keyboard Guide!
 
-Yes. Another one. We checked, and the internet had only 4,812 keyboard guides. Clearly not enough.
+Yes. Another one. We checked, and the internet has only <span id="fake-count">4,812</span> keyboard guides. Clearly not enough.
 
 > This page is a placeholder. The real content is still being typed, one carefully lubed switch at a time.
 
