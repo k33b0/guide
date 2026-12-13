@@ -1,4 +1,4 @@
-// Bootstrap CSS loads from the CDN (see extra: in mkdocs.yml).
+// Bootstrap CSS loads from the CDN (see in mkdocs.yml).
 // Only site styles go here. Bootstrap's CSS variables (--bs-*) are available.
 
 // Bootstrap's color-mode() mixin (light and dark mode). See scss/_bootstrap.scss.
@@ -18,37 +18,25 @@
 }
 
 
-// Both top bars (sidebar brand and content search) share one fixed height,
-// so they line up no matter what is inside them.
-$topbar-height: 3.5rem;
+// $topbar-height: 3.5rem;
 
-.navbar {
-  min-height: $topbar-height;
-}
+// .navbar {
+//   min-height: $topbar-height;
+// }
 
 .bg-theme {
   background-color: var(--bs-primary);
 }
 
 .text-theme {
-  color: var(--bs-body-bg);
+  color: var(--bs-white);
 }
 
-// Dark mode. color-mode(dark) wraps these rules in
-// @media (prefers-color-scheme: dark) { ... }.
-// In dark mode --bs-body-bg is dark, so text on the primary bars would be dark
-// too. Use Bootstrap's light color instead, so the text stays bright.
-@include color-mode(dark) {
-  .text-theme {
-    color: var(--bs-light);
-  }
+.navbar-brand {
+  color: inherit !important;
 }
 
-
-// Bottom margin as tall as the fixed footer, so the end of the page is not
-// hidden behind it. The script at the bottom of theme/main.html measures the
-// footer and sets --footer-height. 4rem is used until the script has run.
-.mb-footer {
+.has-floor {
   margin-bottom: var(--footer-height, 4rem);
 }
 
@@ -56,7 +44,7 @@ $topbar-height: 3.5rem;
 // instead of at the very bottom of the window (where the footer would cover it).
 // It sticks inside its parent, so it never leaves the bottom of its column.
 // z-index 1020 is the same as Bootstrap's sticky-top and sticky-bottom.
-.sticky-footer {
+.sticky-floor {
   position: sticky;
   bottom: var(--footer-height, 4rem);
   z-index: 1020;

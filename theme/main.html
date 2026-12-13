@@ -70,7 +70,7 @@
     </nav>
   </div>
 
-  <div class="container mb-footer">  
+  <div class="container has-floor">  
     <div class="row g-0">
       <div class="col-md-9 col-lg-10 col-print-12 d-flex flex-column">
         <main id="main-content" tabindex="-1" class="px-2 px-lg-3 py-2">
@@ -96,7 +96,7 @@
           {%- endif %}
           {% block content %}{{ page.content }}{% endblock %}
         </main>
-        <aside class="px-2 px-lg-3 py-2 mt-auto sticky-footer bg-body d-print-none">
+        <aside class="px-2 px-lg-3 py-2 mt-auto sticky-floor bg-body d-print-none">
           {%- if page and (page.previous_page or page.next_page) %}
           <nav class="d-flex justify-content-center gap-3" aria-label="Previous and next page">
             {%- if page.previous_page %}
@@ -172,12 +172,12 @@
             mkdocs.yml. Without them (and on pages with no Markdown file, such as
             the 404 and search pages) there is no link. #}
         {%- if page and page.edit_url %}
-        <i class="fa">·</i> <a href="{{ page.edit_url }}" title="Edit this page"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i><span class="visually-hidden">Edit this page</span></a>
+        &middot; <a href="{{ page.edit_url }}" title="Edit this page"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i><span class="visually-hidden">Edit this page</span></a>
         {%- endif %}
         {#- The repository on GitHub: "repo_url:" in mkdocs.yml. The tooltip and
             the screen-reader text use "repo_name:", or "Source" without it. #}
         {%- if config.repo_url %}
-        <i class="fa">·</i> <a href="{{ config.repo_url }}" title="{{ config.repo_name or 'Source' }}"><i class="fa-brands fa-github-alt" aria-hidden="true"></i><span class="visually-hidden">{{ config.repo_name or 'Source' }}</span></a>
+        &middot; <a href="{{ config.repo_url }}" title="{{ config.repo_name or 'Source' }}"><i class="fa-brands fa-github-alt" aria-hidden="true"></i><span class="visually-hidden">{{ config.repo_name or 'Source' }}</span></a>
         {%- endif %}
       </div>
     </footer>
