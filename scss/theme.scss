@@ -7,23 +7,6 @@
 // Search field, search box and search page.
 @import "search";
 
-.debug {
-  outline: 1px dashed red;
-  > .debug {
-    outline-color: forestgreen;
-    > .debug {
-      outline-color: blue;
-    }
-  }
-}
-
-
-// $topbar-height: 3.5rem;
-
-// .navbar {
-//   min-height: $topbar-height;
-// }
-
 .bg-theme {
   background-color: var(--bs-primary);
 }
@@ -36,29 +19,52 @@
   color: inherit !important;
 }
 
-.has-floor {
-  margin-bottom: var(--footer-height, 4rem);
-}
-
+// ----- Sticky content pane floor -----
 // Like Bootstrap's sticky-bottom, but sticks just above the fixed footer
 // instead of at the very bottom of the window (where the footer would cover it).
 // It sticks inside its parent, so it never leaves the bottom of its column.
 // z-index 1020 is the same as Bootstrap's sticky-top and sticky-bottom.
+
+.has-floor {
+  margin-bottom: var(--footer-height, 4rem);
+}
+
 .sticky-floor {
   position: sticky;
   bottom: var(--footer-height, 4rem);
   z-index: 1020;
 }
 
-// Full width when printing. Bootstrap's grid has no print breakpoint, so this
-// is our own "col-print-12", with the same two properties as Bootstrap's col-12.
-// Used on the content column in theme/main.html: on screen it is col-md-9 /
-// col-lg-10 (beside the sidebar), on paper it takes the whole page width.
-@media print {
-  .col-print-12 {
-    flex: 0 0 auto;
-    width: 100%;
+// ----- Sidebar <details><summary> -----
+
+#sidebar summary {
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
   }
+
+  &::before {
+    font: var(--fa-font-solid);
+    content: "\f0da";
+    display: inline-block;
+    width: 1em;
+  }
+}
+
+#sidebar details[open] > summary::before {
+  content: "\f0d7";
+}
+
+// ----- HTML overrides for better reading -----
+
+// On the search page, always keep space for the scroll bar, so the page does
+// not shift sideways when the results grow past the window height.
+// :has(#search_results) matches only a page that contains the results list,
+// and only theme/search.html has it. Browsers without :has() skip the rule.
+html:has(#search_results) {
+  scrollbar-gutter: stable;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -68,16 +74,23 @@ h2, h3, h4, h5, h6 {
   margin-top: 2rem;
 }
 
-// Comfortable line length for reading. Only text: tables, code blocks and
-// images can still use the full width of the content column.
-// ">" means only elements directly inside <main>, so a paragraph inside a
-// note box follows the box's width instead. Note boxes (div.admonition) stay
-// full width too: add .admonition to the list to narrow them as well.
-// 75ch: about 75 characters of the current font.
-// media-breakpoint-up(xxl): only on screens 1400px wide and up (Bootstrap's
-// xxl breakpoint). Below that, the content column is narrow enough already.
+main img {
+  @include img-fluid;
+}
+
+// ----- Bootstrap overrides for better reading -----
+
 @include media-breakpoint-up(xxl) {
   main > :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6) {
     max-width: 75ch;
+  }
+}
+
+// ----- Full width when printing -----
+
+@media print {
+  .col-print-12 {
+    flex: 0 0 auto;
+    width: 100%;
   }
 }

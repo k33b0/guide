@@ -121,10 +121,12 @@
           {%- for item in nav recursive %}
             {%- if item.children %}
             <li class="nav-item">
-              <h6 class="mt-1 mb-1 text-body-secondary">{{ item.title }}</h6>
-              <ul class="nav flex-column flex-nowrap ps-2">
-                {{- loop(item.children) }}
-              </ul>
+              <details{% if item.active %} open{% endif %}>
+                <summary class="h6 mt-1 mb-1 text-body-secondary">{{ item.title }}</summary>
+                <ul class="nav flex-column flex-nowrap ps-2">
+                  {{- loop(item.children) }}
+                </ul>
+              </details>
             </li>
             {%- else %}
             <li class="nav-item">
@@ -167,15 +169,9 @@
     <footer class="container g-0">
       <div class="col-12 small text-body-secondary text-center px-2 px-lg-3 py-3">
         {{ config.copyright }}
-        {#- "Edit this page": a link to this page's Markdown file on GitHub.
-            MkDocs builds page.edit_url from "repo_url:" and "edit_uri:" in
-            mkdocs.yml. Without them (and on pages with no Markdown file, such as
-            the 404 and search pages) there is no link. #}
         {%- if page and page.edit_url %}
         &middot; <a href="{{ page.edit_url }}" title="Edit this page"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i><span class="visually-hidden">Edit this page</span></a>
         {%- endif %}
-        {#- The repository on GitHub: "repo_url:" in mkdocs.yml. The tooltip and
-            the screen-reader text use "repo_name:", or "Source" without it. #}
         {%- if config.repo_url %}
         &middot; <a href="{{ config.repo_url }}" title="{{ config.repo_name or 'Source' }}"><i class="fa-brands fa-github-alt" aria-hidden="true"></i><span class="visually-hidden">{{ config.repo_name or 'Source' }}</span></a>
         {%- endif %}
@@ -183,7 +179,6 @@
     </footer>
   </div>
 
-  {#- ----------------------------------------------------------------------- #}
 
   {%- for lib in config.extra.js.values() if not lib.url.endswith('.mjs') %}
   <script src="{{ lib.url }}" integrity="{{ lib.hash }}" crossorigin="anonymous"></script>

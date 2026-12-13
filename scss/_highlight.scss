@@ -1,16 +1,7 @@
 // Code blocks: the "pymdownx.highlight" and "pymdownx.superfences" extensions
-// in mkdocs.yml. A ``` code block becomes:
-//   <div class="highlight"><pre><span></span><code>...</code></pre></div>
-// Pygments wraps each part of the code in a <span> with a short class:
-// .k for a keyword, .s for a string, and so on.
-
-// append() below is one of Sass's global list functions. No @use is
-// needed (or used): this project stays on Sass 1.78.0, see scss/markdown.scss.
 
 // ===== The box =====
-// Written by hand. Pygments only sets a background color on .highlight, so
-// this adds the padding, rounded corners and spacing, to match the note boxes
-// and tables.
+
 .highlight {
   margin-bottom: 1rem;
   border-radius: var(--bs-border-radius);
@@ -25,17 +16,9 @@
 }
 
 // ===== The colors =====
-// Each map below says which color (and bold or italic) each kind of code gets.
-// Keys are lists of Pygments class names that share the same style, so each
-// style is written once: ("s2" "si" "sx"): (color: #A5D6FF) becomes
-//   .highlight .s2, .highlight .si, .highlight .sx { color: #A5D6FF }
-// The comment above each line gives the full names of those classes.
-//
-// The values come from two Pygments styles: "default" (light) and
-// "github-dark" (dark). Pygments' line-number rules are left out, because
-// this theme does not show line numbers.
 
 // ----- Light: Pygments "default" style -----
+
 $highlight-light-base: (background: #f8f8f8);
 $highlight-light-tokens: (
   // Highlighted line
@@ -109,6 +92,7 @@ $highlight-light-tokens: (
 );
 
 // ----- Dark: Pygments "github-dark" style -----
+
 $highlight-dark-base: (background: #0d1117, color: #E6EDF3);
 $highlight-dark-tokens: (
   // Highlighted line
@@ -159,8 +143,8 @@ $highlight-dark-tokens: (
   ("w"): (color: #6E7681),
 );
 
-// Writes the rules for one style: the box background ($base) and one rule
-// per group of classes ($tokens).
+// ----- -----
+
 @mixin highlight-colors($base, $tokens) {
   .highlight {
     @each $property, $value in $base {
@@ -169,8 +153,6 @@ $highlight-dark-tokens: (
   }
 
   @each $classes, $declarations in $tokens {
-    // Build the selector list: ".highlight .s2", ".highlight .si", ...
-    // "comma" makes append() separate the selectors with commas.
     $selector: ();
     @each $class in $classes {
       $selector: append($selector, ".highlight .#{$class}", comma);
@@ -184,11 +166,6 @@ $highlight-dark-tokens: (
   }
 }
 
-// Each style only applies in its own mode. color-mode() is Bootstrap's mixin
-// (see scss/_bootstrap.scss). It wraps the rules in
-// @media (prefers-color-scheme: light) or (prefers-color-scheme: dark).
-// Keeping the two apart means nothing from the light style (for example bold
-// keywords) carries over into dark mode.
 @include color-mode(light) {
   @include highlight-colors($highlight-light-base, $highlight-light-tokens);
 }

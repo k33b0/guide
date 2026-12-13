@@ -1,26 +1,18 @@
 // Search: the navbar search field, the search box (modal) and the search page.
-// The HTML is in theme/main.html, theme/js/search.js and theme/search.html.
 
-// Search fields with the magnifying-glass icon inside, on the left.
-// The icon sits on top of the field (position-absolute in the HTML), so the
-// text needs room on the left to start after it.
 .search-input {
   width: 10rem;
   padding-left: 2rem;
 }
 
-// The large field in the search box: bigger text, so a bigger icon gap.
 .search-input-lg {
   padding-left: 2.75rem;
 }
 
-// The search page field: not wider than about 60 characters.
 .search-page-form {
   max-width: 32rem;
 }
 
-// Matched words in the results: underlined in the link color, like the
-// Bootstrap docs search, not the yellow background of a normal <mark>.
 #search_modal_results,
 #search_results {
   mark {
@@ -33,8 +25,6 @@
   }
 }
 
-// The search box: at most half the screen high, so the page stays visible
-// behind it, and half the screen wide on large screens.
 #search_modal .modal-content {
   max-height: 50vh;
 }

@@ -1,19 +1,11 @@
 // Styles for PyMdown Extensions (pymdownx.*), the extra Markdown extensions
-// listed under "markdown_extensions:" in mkdocs.yml.
-// Part of scss/markdown.scss (compiled to _build/css/markdown.css).
 
 // ===== pymdownx.tasklist =====
-// "- [ ] text" and "- [x] text" in Markdown become:
-//   <li class="task-list-item"><input type="checkbox" disabled> text</li>
-// The checkboxes are for display only: readers cannot tick them.
 
-// No list bullet in front of a task: the checkbox takes its place.
 .task-list-item {
   list-style: none;
 }
 
-// Pull the checkbox left into the space where the bullet was, so the text
-// lines up with the text of normal list items. Leave a small gap after it.
 .task-list-item > input[type="checkbox"] {
   margin-left: -1.25em;
   margin-right: 0.4em;

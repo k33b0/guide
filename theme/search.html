@@ -1,15 +1,4 @@
 {% extends "main.html" %}
-{#- The search page (search.html at the site root). Pressing Enter in a search
-    field comes here with the search in the address: search.html?q=switch
-
-    MkDocs builds this page because of "include_search_page: true" under
-    "theme:" in mkdocs.yml. It uses the same layout as every other page
-    (main.html), and only replaces two blocks:
-      navsearch : empty, so the navbar has no second search field here.
-      content   : the search field and the results.
-
-    The search itself is in theme/js/search.js (siteSearch). That script loads
-    at the end of the page, so the code below waits for DOMContentLoaded. #}
 
 {% block navsearch %}{% endblock %}
 
