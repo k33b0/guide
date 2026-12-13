@@ -59,14 +59,6 @@
 
 // ----- HTML overrides for better reading -----
 
-// On the search page, always keep space for the scroll bar, so the page does
-// not shift sideways when the results grow past the window height.
-// :has(#search_results) matches only a page that contains the results list,
-// and only theme/search.html has it. Browsers without :has() skip the rule.
-html:has(#search_results) {
-  scrollbar-gutter: stable;
-}
-
 h1, h2, h3, h4, h5, h6 {
   margin-bottom: 1rem;
 }

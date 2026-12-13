@@ -34,16 +34,20 @@
       {{ lib.url | tojson }}: {{ lib.hash | tojson }}{{ "," if not loop.last }}
     {%- endfor %} }}
   </script>
+
+  {%- block extrahead %}{% endblock %}
 </head>
 <body data-search-fuse="{{ config.extra.js.fuse.url }}"
       data-search-index="{{ 'search/search_index.json'|url }}"
       data-search-base="{{ base_url }}"
       data-search-page="{{ 'search.html'|url }}">
 
+  {%- block extraheader %}
   <a class="visually-hidden-focusable position-absolute z-3 m-2 btn btn-light btn-sm" href="#main-content">Skip to content</a>
+  {% endblock %}
 
+  {%- block pageheader %}
   <div class="bg-theme text-theme d-print-none">
-
     <nav class="container navbar navbar-expand-lg">
       <div class="container-fluid">
         <a class="navbar-brand overflow-hidden" href="{{ nav.homepage.url|url }}">
@@ -69,7 +73,9 @@
       </div>
     </nav>
   </div>
+  {% endblock %}
 
+  {% block pagemain %}
   <div class="container has-floor">  
     <div class="row g-0">
       <div class="col-md-9 col-lg-10 col-print-12 d-flex flex-column">
@@ -115,13 +121,14 @@
         <hr class="d-block d-md-none" />
       </div>
       <div id="sidebar" class="col-md-3 col-lg-2 order-md-first align-self-start sticky-top d-print-none">
+        {% block sidebar %}
         <aside class="px-2 px-lg-3 py-2">
           <h6 class="d-md-none mt-1 mb-1 text-info"><i class="fa-regular fa-compass"></i> Navigation</h6>
           <ul class="nav flex-column flex-nowrap">
           {%- for item in nav recursive %}
             {%- if item.children %}
             <li class="nav-item">
-              <details{% if item.active %} open{% endif %}>
+              <details data-section="{{ item.path or item.title }}"{% if item.active %} open{% endif %}>
                 <summary class="h6 mt-1 mb-1 text-body-secondary">{{ item.title }}</summary>
                 <ul class="nav flex-column flex-nowrap ps-2">
                   {{- loop(item.children) }}
@@ -135,6 +142,28 @@
             {%- endif %}
           {%- endfor %}
           </ul>
+          <script>
+            (() => {
+              const sidebar = document.currentScript.parentElement;
+              const key = "sidebar-open";
+              let saved = {};
+              try {
+                saved = JSON.parse(localStorage.getItem(key)) || {};
+              } catch {}  // No storage, or a bad value: use the template's default.
+              for (const details of sidebar.querySelectorAll("details[data-section]")) {
+                if (saved[details.dataset.section]) details.open = true;
+              }
+              sidebar.addEventListener("click", (event) => {
+                const summary = event.target.closest("summary");
+                if (!summary) return;
+                const details = summary.parentElement;
+                saved[details.dataset.section] = !details.open;
+                try {
+                  localStorage.setItem(key, JSON.stringify(saved));
+                } catch {}
+              });
+            })();
+          </script>
         </aside>
 
         {%- if page and page.toc %}
@@ -161,10 +190,13 @@
           {%- endif %}
         {%- endif %}
 
+        {% endblock %}
       </div>
     </div>
   </div>
+  {% endblock %}
 
+  {% block pagefooter %}
   <div id="footer" class="fixed-bottom border-top bg-body-tertiary d-print-none">
     <footer class="container g-0">
       <div class="col-12 small text-body-secondary text-center px-2 px-lg-3 py-3">
@@ -178,7 +210,7 @@
       </div>
     </footer>
   </div>
-
+  {% endblock %}
 
   {%- for lib in config.extra.js.values() if not lib.url.endswith('.mjs') %}
   <script src="{{ lib.url }}" integrity="{{ lib.hash }}" crossorigin="anonymous"></script>
@@ -228,5 +260,7 @@
       }
     })();
   </script>
+
+  {%- block extrafooter %}{% endblock %}
 </body>
 </html>

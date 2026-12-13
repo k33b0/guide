@@ -54,6 +54,9 @@ def on_nav(nav, config, files):
                 parts = page.file.src_uri.split("/")
                 path = "/".join(parts[: depth + 1])
                 item.title = titles.get(path, item.title)
+                # Keep the folder path too: the sidebar uses it as a name for
+                # the section that does not change between pages (theme/main.html).
+                item.path = path
             rename(item.children, depth + 1)
 
     rename(nav.items, 0)

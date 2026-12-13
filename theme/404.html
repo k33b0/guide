@@ -1,2 +1,86 @@
 {% extends "main.html" %}
-{% block content %}<h1>404</h1><p>Page not found.</p>{% endblock %}
+
+{% block extrahead %}
+  <!-- <meta http-equiv="refresh" content="30; url={{ nav.homepage.url|url }}"> -->
+  <style>
+    .e404.first { font-weight: 700 }
+    .e404.middle { font-weight: 800 }
+    .e404.last { font-weight: 900 }
+    .e404.progress { height: 5px }
+  </style>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-12 col-md-8 offset-md-2 col-lg-6 offset-lg-3 my-5 text-center">
+    <h1 class="text-uppercase fw-normal" style="font-size:2em">
+      <i class="fa-solid fa-hand" aria-hidden="true"></i>
+      Page not found
+    </h1>
+    <h2 class="text-danger display-1 text-center my-5">
+      <i class="fa-solid fa-link-slash" aria-hidden="true"></i>
+      <span class="e404 first">4</span><span class="e404 middle">0</span><span class="e404 last">4</span>
+    </h2>
+    <p class="text-info">
+      The requested page could not be found.
+      <i class="fa-solid fa-face-sad-tear" aria-hidden="true"></i>
+    </p>
+    <div id="progress"
+         class="e404 progress my-5 d-none" 
+         role="progressbar"
+         aria-label=""
+         aria-valuenow="100"
+         aria-valuemin="0"
+         aria-valuemax="100">
+      <div class="progress-bar" style="width: 100%;"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extrafooter %}
+<script>
+  (() => {
+    const seconds = 20;
+    const progress = document.getElementById("progress");
+    const bar = progress.firstElementChild;
+    let left = seconds * 1000;  // ms until the home page opens
+    let last = Date.now();
+    let paused = false;
+    bar.style.transition = "none";
+    progress.classList.remove("d-none");  // hidden without JavaScript: no timer runs then
+
+    const show = () => {
+      const percent = left / (seconds * 10);
+      bar.style.width = percent + "%";
+      bar.classList.toggle("progress-bar-striped", paused);
+      progress.setAttribute("aria-valuenow", Math.round(percent));
+    };
+
+    const toggle = () => {
+      paused = !paused;
+      last = Date.now();  // the paused time does not count
+      show();
+    };
+
+    progress.addEventListener("click", toggle);
+    document.addEventListener("keydown", (event) => {
+      // Not in a text field or the search box: there, Escape has its own job.
+      if (event.key === "Escape" && !document.activeElement.closest("input, .modal")) toggle();
+    });
+
+    show();
+    const timer = setInterval(() => {
+      if (paused) return;
+      const now = Date.now();
+      left = Math.max(0, left - (now - last));
+      last = now;
+      show();
+      if (left === 0) {
+        clearInterval(timer);
+        location.replace({{ nav.homepage.url|url|tojson }});
+      }
+    }, 100);
+  })();
+</script>
+{% endblock %}
