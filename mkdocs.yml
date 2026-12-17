@@ -1,9 +1,9 @@
-site_name: What? Another Keyboard Guide!
+site_name: Making Custom Keyboards for Mere Mortals
 site_url: https://k33b0.github.io/guide/
 site_dir: _site
 site_author: /ˈkiː.bɔːrd/ (@k33b0)
 copyright: >-
-  Copyright <i class="fa">©</i> <span id="year">2026</span> /ˈkiː.bɔːrd/ (<a href="https://github.com/k33b0">@k33b0</a>)
+  Copyright <i class="far">©</i> <span id="year">2026</span> /ˈkiː.bɔːrd/ (<a href="https://github.com/k33b0">@k33b0</a>)
   &middot;
   <a href="https://creativecommons.org/licenses/by-sa/4.0/"><img src="https://shields.io/badge/-BY--SA_4.0-black?logo=creativecommons&logoColor=%23000&labelColor=%23c1c1c1"></a>
 site_description: >-
@@ -15,8 +15,13 @@ repo_url: https://github.com/k33b0/guide
 repo_name: k33b0/guide
 edit_uri: edit/main/docs/
 use_directory_urls: true
-# draft_docs: __*
-# not_in_nav: _*
+# Files and folders in docs that MkDocs leaves out of the site. These use
+# .gitignore patterns. "~*" matches any name that starts with "~", in any folder.
+exclude_docs: ~*
+# draft_docs: _*
+not_in_nav: |-
+  download/*
+  # __*
 theme:
   name: null
   custom_dir: theme
@@ -45,6 +50,7 @@ markdown_extensions:
   - pymdownx.details  
   - footnotes
   - meta
+  - attr_list
   - pymdownx.tasklist
   # permalink: adds a link at the end of each heading, so readers can copy a
   # link to that section. "" means the link has no text: scss/_toc.scss draws
@@ -55,11 +61,10 @@ hooks:
   - mkdocs_hooks.py
 extra:
   sections:
+    0-intro: Start here
     1-pcb: PCB
     2-firmware: Firmware
     3-case: Case
-    3-case/1-sub: One one one
-    3-case/2-sub: Two two two
   css:
     bootstrap:
       url: "https://cdn.jsdelivr.net/gh/silvinor/bootlace@5.3.9/dist/css/bootlace.min.css"

@@ -1,41 +1,64 @@
 ---
-scripts:
-  - js/fake-count.js
+title: Home
+fa: fas fa-home
+description: Designing a custom keyboard.
 ---
-# What? Another Keyboard Guide!
 
-Yes. Another one. We checked, and the internet has only <span id="fake-count">4,812</span> keyboard guides. Clearly not enough.
+# Making Custom Keyboards for Mere Mortals
 
-> This page is a placeholder. The real content is still being typed, one carefully lubed switch at a time.
+New here? Read the [Welcome](0-intro/01-welcome.md) first. Already know what you want to make? Pick your starting point:
 
-## What you will find here (eventually)
+case-card-1280x960.png
+firmware-card-1280x960.png
+pcb-card-1280x960.png
 
-* PCBs in KiCad: route a whole key matrix, then find out that that MCU pin doesn't support PWM.
-* Cases in FreeCAD: model the case, 3D print or CNC mill it, then do it again because the USB port is 2 mm off.
-* Firmware with QMK and ZMK: flash your board. When it finally types the letter A, enjoy the deep calm.
-* Why you now own seven keyboards that you designed yourself and use one that you bought.
+<div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
+  <div class="col">
+    <div class="card h-100">
+      <picture class="card-img-top">
+        <source srcset="assets/img/card-pcb-640x480-b.jpg" media="(prefers-color-scheme: dark)">
+        <img src="assets/img/card-pcb-640x480-w.jpg">
+      </picture>
+      <div class="card-body">
+        <h5 class="card-title"><i class="fa-solid fa-microchip"></i> PCB</h5>
+        <!-- <p class="card-text"></p> -->
+      </div>
+      <div class="card-footer text-center">
+        <a class="btn btn-primary" href="1-pcb/1-get-started/">Get Started</a>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100">
+      <picture class="card-img-top">
+        <source srcset="assets/img/card-fw-640x480-b.jpg" media="(prefers-color-scheme: dark)">
+        <img src="assets/img/card-fw-640x480-w.jpg">
+      </picture>
+      <div class="card-body">
+        <h5 class="card-title"><i class="fa-solid fa-code"></i> Firmware</h5>
+        <!-- <p class="card-text"></p> -->
+      </div>
+      <div class="card-footer text-center">
+        <a class="btn btn-primary" href="2-firmware/1-get-started/">Get Started</a>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100">
+      <picture class="card-img-top">
+        <source srcset="assets/img/card-case-640x480-b.jpg" media="(prefers-color-scheme: dark)">
+        <img src="assets/img/card-case-640x480-w.jpg">
+      </picture>
+      <div class="card-body">
+        <h5 class="card-title"><i class="fa-solid fa-cube"></i> Case</h5>
+        <!-- <p class="card-text"></p> -->
+      </div>
+      <div class="card-footer text-center">
+        <a class="btn btn-primary" href="3-case/1-get-started/">Get Started</a>
+      </div>
+      </div>
+  </div>
+</div>
 
-## Frequently asked questions
-
-### Is this guide finished?
-
-No. Like every keyboard build, it is "almost done, just doesn't 'sound' right".
-
-### Do I need a mechanical keyboard?
-
-Need is a strong word. Want, however...
-
-### Will this guide save me money?
-
-If saving was the goal, you'd not be here.
-
-## Status
-
-| Part           | Progress                        |
-| -------------- | ------------------------------- |
-| Content        | Still on the group buy waitlist |
-| Spelling       | Typed on a 40% board, so `???`  |
-| Enthusiasm     | 100%                            |
-| Wallet         | 0%                              |
-
-*Check back soon. Or later. Shipping estimates are, as always, approximate. Or perhaps the whole thing is an exit scam.*
+!!! Info "Work in progress"
+    This guide is being written. "Start here" is ready. The PCB, Firmware and Case parts are coming.

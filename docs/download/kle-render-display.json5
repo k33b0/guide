@@ -1,0 +1,13 @@
+[
+  {
+    "name": "SR21",
+    "author": "@k33b0",
+    "radii": "20px"
+  },
+  ["Esc","<i class='fa fa-volume-off'></i>","<i class='fa fa-volume-down'></i>","<i class='fa fa-volume-up'></i>"],
+  [{y:0.25},"Num Lock","/","*","-"],
+  ["7\nHome","8\n<i class='fa fa-arrow-up'></i>","9\nPgUp",{h:2},"+"],
+  ["4\n<i class='fa fa-arrow-left'></i>",{n:true},"5","6\n<i class='fa fa-arrow-right'></i>"],
+  ["1\nEnd","2\n<i class='fa fa-arrow-down'></i>","3\nPgDn",{h:2},"Enter"],
+  [{w:2},"0\nIns",".\nDel"]
+]
