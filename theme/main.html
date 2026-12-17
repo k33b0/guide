@@ -29,6 +29,10 @@
   <link rel="stylesheet" href="{{ css|url }}">
   {%- endfor %}
 
+  {%- if page and page.meta.style is defined %}
+  <style>{{ page.meta.style }}</style>
+  {%- endif %}
+
   <script type="importmap">
     {"integrity": { {%- for lib in config.extra.js.values() if lib.url.endswith('.mjs') %}
       {{ lib.url | tojson }}: {{ lib.hash | tojson }}{{ "," if not loop.last }}
@@ -81,12 +85,12 @@
       <div class="col-md-9 col-lg-10 col-print-12 d-flex flex-column">
         <main id="main-content" tabindex="-1" class="px-2 px-lg-3 py-2">
           {%- if page and page.meta.heading %}
-          <header class="mb-3">
+          <header class="title">
             {{ page.meta.heading }}
           </header>
           {%- endif %}
           {%- if page and not page.is_homepage %}
-          <aside class="bg-body-secondary p-1 mb-2 rounded d-print-none">
+          <aside class="breadcrumbs p-1 rounded d-print-none">
             <nav aria-label="breadcrumb">
               <ol class="breadcrumb mb-0">
                 <li class="breadcrumb-item">
@@ -100,9 +104,11 @@
             </nav>
           </aside>
           {%- endif %}
-          {% block content %}{{ page.content }}{% endblock %}
+          <span class="content">
+            {% block content %}{{ page.content }}{% endblock %}
+          </span>
         </main>
-        <aside class="px-2 px-lg-3 py-2 mt-auto sticky-floor bg-body d-print-none">
+        <aside class="footing px-2 px-lg-3 py-2 mt-auto sticky-floor bg-body d-print-none">
           {%- if page and (page.previous_page or page.next_page) %}
           <nav class="d-flex justify-content-center gap-3" aria-label="Previous and next page">
             {%- if page.previous_page %}
@@ -120,7 +126,7 @@
         </aside>
         <hr class="d-block d-md-none" />
       </div>
-      <div id="sidebar" class="col-md-3 col-lg-2 order-md-first align-self-start sticky-top d-print-none">
+      <div id="sidebar" class="sidebar col-md-3 col-lg-2 order-md-first align-self-start sticky-top d-print-none">
         {% block sidebar %}
         <aside class="px-2 px-lg-3 py-2">
           <h6 class="d-md-none mt-1 mb-1 text-info"><i class="fa-regular fa-compass"></i> Navigation</h6>
@@ -168,9 +174,6 @@
 
         {%- if page and page.toc %}
           {%- set toc = page.toc.items %}
-          {%- if page.meta.heading %}
-            {%- set toc = toc[0].children + toc[1:] %}
-          {%- endif %}
           {%- if toc %}
         <aside class="px-2 px-lg-3 py-2 border-top d-print-none">
           <h6 class="mt-1 mb-1 text-info"><i class="fa fa-circle-info"></i> On this page</h6>
@@ -259,6 +262,10 @@
         if (now > since) span.textContent = since + "–" + now;
       }
     })();
+    {%- if page and page.meta.script is defined %}
+
+    {{ page.meta.script }}
+    {%- endif %}
   </script>
 
   {%- block extrafooter %}{% endblock %}

@@ -71,16 +71,23 @@ FIRST_HEADING = re.compile(r"^\s*<h([1-6])[^>]*>.*?</h\1>\s*", re.S)
 
 
 def on_page_content(html, page, config, files):
-    # Separate a page's title heading from the rest of its content.
-    # html is the page's Markdown, already converted to HTML.
+    # Find a page's title heading and keep it in page.meta["heading"]. The
+    # template (theme/main.html) shows it in its own <header>, apart from the
+    # content. html is the page's Markdown, already converted to HTML.
     #
-    # If the page starts with a heading, we take it out of the content and
-    # keep it whole (level, id and text) in page.meta["heading"]. The template
-    # (theme/main.html) shows it in its own <header>, apart from the content.
-    # A page that does not start with a heading is left unchanged, and
-    # page.meta["heading"] stays unset.
+    # The front matter "title:" does not change this heading. MkDocs uses
+    # "title:" as page.title, the name in the menu and the browser tab.
+    #
+    # If the page starts with a heading, we take it out of the
+    # content and keep it whole (level, id and text). We also take it out of
+    # the table of contents: its sub-sections move up one level. A page that
+    # does not start with a heading is left unchanged, and page.meta["heading"]
+    # stays unset.
     match = FIRST_HEADING.match(html)
     if not match:
         return html
     page.meta["heading"] = match.group(0).strip()
+    toc = page.toc.items
+    if toc:
+        page.toc.items = toc[0].children + toc[1:]
     return html[match.end():]

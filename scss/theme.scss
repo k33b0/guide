@@ -62,8 +62,13 @@
 h1, h2, h3, h4, h5, h6 {
   margin-bottom: 1rem;
 }
-h2, h3, h4, h5, h6 {
-  margin-top: 2rem;
+// h2, h3, h4, h5, h6 {
+//   margin-top: 2rem;
+// }
+
+dl {
+  dt { margin-bottom: 0.5rem; }
+  dd { margin-left: 1rem; }
 }
 
 main img {
@@ -78,6 +83,21 @@ main img {
   }
 }
 
+// Page parts
+
+#main-content {
+  .breadcrumbs {
+    margin-bottom: 1rem;
+    background-color: var(--bs-secondary-bg);
+  }
+
+  .title {
+    h1, h2, h3, h4, h5, h6 {
+    }
+  }
+}
+
+
 // ----- Full width when printing -----
 
 @media print {
@@ -85,4 +105,37 @@ main img {
     flex: 0 0 auto;
     width: 100%;
   }
+}
+
+// ----- Theme specific -----
+
+.footnote {
+  li {
+    font-size: 80%;
+    --bs-text-opacity: 1;
+    color: var(--bs-secondary-color) !important;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .footnote-backref {
+    font-size: 0;
+    text-decoration: none;
+
+    &::before {
+      content: "\f3bf";
+      font: var(--fa-font-solid);
+      font-size: 0.6rem;
+      position: relative;
+      top: -0.4rem;
+    }
+  }
+}
+
+.footnote-ref {
+  text-decoration: none;
+  padding-left: 0.125rem;
+  padding-right: 0.125rem;
 }

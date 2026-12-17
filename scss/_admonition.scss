@@ -1,4 +1,6 @@
-// Note and warning boxes (the "admonition" extension in mkdocs.yml).
+// Note and warning boxes: "!!!" boxes (the "admonition" extension in mkdocs.yml)
+// and "???" collapsible boxes (pymdownx.details). A "???" box is a <details>
+// element, and its <summary> is the title line. Both get the same style.
 
 $admonition-types: (
   note:     ((note, seealso),                secondary, "\f304"),  // pen
@@ -12,12 +14,15 @@ $admonition-types: (
   danger:   ((danger, error),                danger,    "\f0e7"),  // bolt
   bug:      ((bug,),                         danger,    "\f188"),  // bug
   quote:    ((quote, cite),                  secondary, "\f10d"),  // quote-left
+  download: ((download, resource, get),      none,      "\f019"),  // download
+  tool:     ((tool),                         info,      "\f6e3"),  // hammer
 );
 
 $admonition-icon-width: 1.25em;
 $admonition-icon-gap: 0.4em;
 
-.admonition {
+.admonition,
+main details {
   padding: 0.75rem 1rem;
   margin-bottom: 1rem;
   border: var(--bs-border-width) solid var(--bs-secondary-border-subtle);
@@ -34,7 +39,8 @@ $admonition-icon-gap: 0.4em;
   }
 }
 
-.admonition-title {
+.admonition-title,
+main details > summary {
   font-weight: bold;
   margin-bottom: 0.25rem;
 
@@ -56,15 +62,48 @@ $admonition-icon-gap: 0.4em;
   $selector: ();
   @each $name in $names {
     $selector: append($selector, ".admonition.#{$name}", comma);
+    $selector: append($selector, "main details.#{$name}", comma);
   }
 
   #{$selector} {
-    background-color: var(--bs-#{$color}-bg-subtle);
-    border-color: var(--bs-#{$color}-border-subtle);
-    color: var(--bs-#{$color}-text-emphasis);
+    @if $color != none {
+      background-color: var(--bs-#{$color}-bg-subtle);
+      border-color: var(--bs-#{$color}-border-subtle);
+      color: var(--bs-#{$color}-text-emphasis);
+    } @else {
+      border: none;
+      background-color: inherit;
+    }
 
-    > .admonition-title::before {
+    > :is(.admonition-title, summary)::before {
       content: $icon;
     }
   }
+}
+
+// The title line of a "???" box: click it to open or close the box. The
+// browser's own triangle is hidden. A Font Awesome chevron at the right shows
+// the state: right when closed, down when open.
+main details > summary {
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::after {
+    font: var(--fa-font-solid);
+    content: "\f054";  // chevron-right
+    float: right;
+  }
+}
+
+main details[open] > summary::after {
+  content: "\f078";  // chevron-down
+}
+
+// A closed box shows only its title, so the title needs no space below it.
+main details:not([open]) > summary {
+  margin-bottom: 0;
 }
