@@ -18,8 +18,8 @@ As optionals we will account for 1U keys instead of the 3 &times; 2U keys on a k
 ![](../assets/img/kle-render-display.png){: .invert}
 
 !!! Tool "KLE" 
-    Most custom keyboards builder use the venerable online tool [Keyboard Layout Editor](https://www.keyboard-layout-editor.com), developed back in 2013 by [Ian Prest](https://github.com/ijprest/keyboard-layout-editor). Yes, it's showing its age, but was licenced under a non permissive licence, that specifically prohibits forking and re-editing. The original author does not seem to be interested in maintaining it, so it's considered <abbr title="Open-source software whose owners neither actively maintain it nor permit the community to assume its maintainership, effectively holding the project's future development hostage.">Hostageware</abbr>.  
-    In the age of AI many developers have made *vibe-coded* variants, and you're welcome to use these. But they're a dime a dozen now and really impossible to list as sure-bet alternatives.
+    Most custom keyboard makers use the venerable online tool [Keyboard Layout Editor](https://www.keyboard-layout-editor.com), developed back in 2013 by [Ian Prest](https://github.com/ijprest/keyboard-layout-editor). Yes, it's showing its age, but was licenced under a non permissive licence, that specifically prohibits forking and re-editing. The original author does not seem to be interested in maintaining it, so it's considered <abbr title="Open-source software whose owners neither actively maintain it nor permit the community to assume its maintainership, effectively holding the project's future development hostage.">Hostageware</abbr>[^1].  
+    However, in the age of AI many developers have made *vibe-coded* variants, and you're welcome to use these. But they're a dime a dozen now and really impossible to list as sure-bet alternatives.
 
 !!! Download
     [KLE](https://keyboard-layout-editor.com) file for this can be downloaded from [kle-render-display.json5](../../download/kle-render-display.json5)
@@ -34,3 +34,4 @@ As optionals we will account for 1U keys instead of the 3 &times; 2U keys on a k
     [{w:2},"0\nIns",".\nDel"]
     ```
 
+[^1]: That is an opinion of the authors of this guide.
