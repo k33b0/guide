@@ -24,7 +24,7 @@ pcb-card-1280x960.png
         <!-- <p class="card-text"></p> -->
       </div>
       <div class="card-footer text-center">
-        <a class="btn btn-primary" href="1-pcb/1-get-started/">Get Started</a>
+        <a class="btn btn-primary" href="1-pcb/01-get-started/">Get Started</a>
       </div>
     </div>
   </div>
@@ -39,7 +39,7 @@ pcb-card-1280x960.png
         <!-- <p class="card-text"></p> -->
       </div>
       <div class="card-footer text-center">
-        <a class="btn btn-primary" href="2-firmware/1-get-started/">Get Started</a>
+        <a class="btn btn-primary" href="2-firmware/01-get-started/">Get Started</a>
       </div>
     </div>
   </div>
@@ -54,7 +54,7 @@ pcb-card-1280x960.png
         <!-- <p class="card-text"></p> -->
       </div>
       <div class="card-footer text-center">
-        <a class="btn btn-primary" href="3-case/1-get-started/">Get Started</a>
+        <a class="btn btn-primary" href="3-case/01-get-started/">Get Started</a>
       </div>
       </div>
   </div>

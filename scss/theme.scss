@@ -139,3 +139,14 @@ main img {
   padding-left: 0.125rem;
   padding-right: 0.125rem;
 }
+
+@include color-mode(dark) {
+  img:not([src*=".svg"]) {
+    &.invert {
+      filter: invert(1) hue-rotate(180deg);
+    }
+    &.darken {
+      filter: brightness(.8) contrast(1.2);
+    }
+  }
+}

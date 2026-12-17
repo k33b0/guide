@@ -1,9 +1,5 @@
 [
-  {
-    "name": "SR21",
-    "author": "@k33b0",
-    "radii": "20px"
-  },
+  {"name": "SR21 (Display)", "author": "@k33b0", "radii": "20px"},
   ["Esc","<i class='fa fa-volume-off'></i>","<i class='fa fa-volume-down'></i>","<i class='fa fa-volume-up'></i>"],
   [{y:0.25},"Num Lock","/","*","-"],
   ["7\nHome","8\n<i class='fa fa-arrow-up'></i>","9\nPgUp",{h:2},"+"],
