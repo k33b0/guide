@@ -2,7 +2,7 @@
 title: Getting Started
 ---
 
-# Getting Started: <small class="text-muted">Making a Case</small>
+# Getting Started: <small class="text-muted">Making a PCB</small>
 
 ![Under Construction](../assets/img/under-construction.png){: .rounded-3}
 
