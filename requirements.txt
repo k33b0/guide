@@ -3,3 +3,4 @@
 mkdocs
 pymdown-extensions
 pygments
+vexy-mkdocs-strip-number-prefix

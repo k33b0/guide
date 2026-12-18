@@ -29,6 +29,12 @@
   <link rel="stylesheet" href="{{ css|url }}">
   {%- endfor %}
 
+  {%- if page and page.meta.css %}
+    {%- for css in page.meta.css %}
+  <script src="{{ css|url }}"></script>
+    {%- endfor %}
+  {%- endif %}
+
   {%- if page and page.meta.style is defined %}
   <style>{{ page.meta.style }}</style>
   {%- endif %}
@@ -148,28 +154,6 @@
             {%- endif %}
           {%- endfor %}
           </ul>
-          <script>
-            (() => {
-              const sidebar = document.currentScript.parentElement;
-              const key = "sidebar-open";
-              let saved = {};
-              try {
-                saved = JSON.parse(localStorage.getItem(key)) || {};
-              } catch {}  // No storage, or a bad value: use the template's default.
-              for (const details of sidebar.querySelectorAll("details[data-section]")) {
-                if (saved[details.dataset.section]) details.open = true;
-              }
-              sidebar.addEventListener("click", (event) => {
-                const summary = event.target.closest("summary");
-                if (!summary) return;
-                const details = summary.parentElement;
-                saved[details.dataset.section] = !details.open;
-                try {
-                  localStorage.setItem(key, JSON.stringify(saved));
-                } catch {}
-              });
-            })();
-          </script>
         </aside>
 
         {%- if page and page.toc %}
@@ -215,58 +199,29 @@
   </div>
   {% endblock %}
 
+  <!-- Javascript -->
   {%- for lib in config.extra.js.values() if not lib.url.endswith('.mjs') %}
   <script src="{{ lib.url }}" integrity="{{ lib.hash }}" crossorigin="anonymous"></script>
   {%- endfor %}
 
+  <script src="{{ 'js/theme.js'|url }}"></script>
   <script src="{{ 'js/search.js'|url }}"></script>
 
   {%- for script in config.extra_javascript %}
   {{ script|script_tag }}
   {%- endfor %}
 
-  {%- if page and page.meta.scripts %}
-    {%- for js in page.meta.scripts %}
+  {%- if page and page.meta.js %}
+    {%- for js in page.meta.js %}
   <script src="{{ js|url }}"></script>
     {%- endfor %}
   {%- endif %}
 
+  {%- if page and page.meta.script is defined %}
   <script>
-    (() => {
-      // sidebar sticky
-      const aside = document.getElementById("sidebar");
-      const footer = document.getElementById("footer");
-      const fit = () => {
-        const footerHeight = footer.offsetHeight;
-        document.documentElement.style.setProperty("--footer-height", footerHeight + "px");
-        aside.style.top = Math.min(0, innerHeight - footerHeight - aside.offsetHeight) + "px";
-      };
-      const observer = new ResizeObserver(fit);
-      observer.observe(aside);
-      observer.observe(footer);
-      addEventListener("resize", fit);
-
-      // wrap tables in <div class="table-responsive">
-      for (const table of document.querySelectorAll("main table:not([class])")) {
-        const wrapper = document.createElement("div");
-        wrapper.className = "table-responsive";
-        table.before(wrapper);       // put the empty wrapper where the table is,
-        wrapper.append(table);       // then move the table into it.
-      }
-
-      // copyright year
-      const span = document.getElementById("year");
-      if (span) {
-        const since = parseInt(span.textContent, 10);
-        const now = new Date().getFullYear();
-        if (now > since) span.textContent = since + "–" + now;
-      }
-    })();
-    {%- if page and page.meta.script is defined %}
-
     {{ page.meta.script }}
-    {%- endif %}
   </script>
+  {%- endif %}
 
   {%- block extrafooter %}{% endblock %}
 </body>

@@ -22,6 +22,9 @@ exclude_docs: ~*
 not_in_nav: |-
   download/*
   # __*
+  CONTRIBUTING.md
+  LICENSE.md
+  LICENSE-*.md
 theme:
   name: null
   custom_dir: theme
@@ -39,6 +42,9 @@ plugins:
   # Built-in MkDocs plugin: writes search/search_index.json with the text of
   # every page, split into sections by heading.
   - search
+  - strip-number-prefix:
+      pattern: '^\d+-'
+      strip_links: true
 markdown_extensions:
   - admonition
   - pymdownx.highlight
@@ -63,8 +69,8 @@ extra:
   sections:
     0-intro: Start here
     1-pcb: PCB
-    2-firmware: Firmware
-    3-case: Case
+    2-case: Case
+    3-firmware: Firmware
   css:
     bootstrap:
       url: "https://cdn.jsdelivr.net/gh/silvinor/bootlace@5.3.9/dist/css/bootlace.min.css"

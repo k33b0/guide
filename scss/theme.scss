@@ -1,5 +1,6 @@
 // Bootstrap CSS loads from the CDN (see in mkdocs.yml).
-// Only site styles go here. Bootstrap's CSS variables (--bs-*) are available.
+// Only site styles go here. Bootstrap's CSS variables (--bs-*) are available,
+// via the `{$prefix}` variable.
 
 // Bootstrap's color-mode() mixin (light and dark mode). See scss/_bootstrap.scss.
 @import "bootstrap";
@@ -8,11 +9,11 @@
 @import "search";
 
 .bg-theme {
-  background-color: var(--bs-primary);
+  background-color: var(--#{$prefix}primary);
 }
 
 .text-theme {
-  color: var(--bs-white);
+  color: var(--#{$prefix}white);
 }
 
 .navbar-brand {
@@ -83,18 +84,80 @@ main img {
   }
 }
 
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/mixins/color-mode";
+
+// Convert box-shadow to drop-shadow.
+@function to-drop-shadow($shadow, $color: null) {
+    @return
+        nth($shadow, 1)
+        nth($shadow, 2)
+        (nth($shadow, 3) * .5)
+        if($color == null, nth($shadow, 4), $color);
+}
+
+// Light mode.
+:root,
+[data-bs-theme="light"] {
+    --#{$prefix}drop-shadow: #{to-drop-shadow($box-shadow)};
+    --#{$prefix}drop-shadow-sm: #{to-drop-shadow($box-shadow-sm)};
+    --#{$prefix}drop-shadow-lg: #{to-drop-shadow($box-shadow-lg)};
+}
+
+// Dark mode.
+@if $enable-dark-mode {
+    @include color-mode(dark, true) {
+        --#{$prefix}drop-shadow: #{to-drop-shadow($box-shadow, rgba($black, .45))};
+        --#{$prefix}drop-shadow-sm: #{to-drop-shadow($box-shadow-sm, rgba($black, .225))};
+        --#{$prefix}drop-shadow-lg: #{to-drop-shadow($box-shadow-lg, rgba($black, .525))};
+    }
+}
+
+// Override Bootstrap shadow utilities for images.
+img {
+  &.shadow,
+  &.shadow-sm,
+  &.shadow-lg,
+  &.shadow-none {
+    box-shadow: none !important;
+  }
+
+  &.shadow {
+    filter: drop-shadow(var(--#{$prefix}drop-shadow)) !important;
+  }
+
+  &.shadow-sm {
+    filter: drop-shadow(var(--#{$prefix}drop-shadow-sm)) !important;
+  }
+
+  &.shadow-lg {
+    filter: drop-shadow(var(--#{$prefix}drop-shadow-lg)) !important;
+  }
+
+  &.shadow-none {
+    filter: none !important;
+  }
+}
+
 // Page parts
 
 #main-content {
-  .breadcrumbs {
-    margin-bottom: 1rem;
-    background-color: var(--bs-secondary-bg);
+  h1, h2, h3, h4, h5, h6,
+  p, li {
+    line-height: 1.666;
   }
 
-  .title {
-    h1, h2, h3, h4, h5, h6 {
-    }
+  .breadcrumbs {
+    margin-bottom: 1rem;
+    background-color: var(--#{$prefix}secondary-bg);
   }
+
+  // .title {
+  //   h1, h2, h3, h4, h5, h6 {
+  //   }
+  // }
 }
 
 
@@ -112,8 +175,8 @@ main img {
 .footnote {
   li {
     font-size: 80%;
-    --bs-text-opacity: 1;
-    color: var(--bs-secondary-color) !important;
+    --#{$prefix}text-opacity: 1;
+    color: var(--#{$prefix}secondary-color) !important;
 
     p {
       margin: 0;
