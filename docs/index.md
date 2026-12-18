@@ -19,7 +19,7 @@ Already know what you want to make? Pick your starting point:
         <p class="card-text">Designing a keyboard PCB with KiCAD.</p>
       </div>
       <div class="card-footer text-center">
-        <a class="btn btn-outline-primary" href="1-pcb/01-get-started/">Get Started</a>
+        <a class="btn btn-outline-primary" href="pcb/get-started/">Get Started</a>
       </div>
     </div>
   </div>
@@ -31,7 +31,7 @@ Already know what you want to make? Pick your starting point:
         <p class="card-text">Designing a keyboard case with FreeCAD.</p>
       </div>
       <div class="card-footer text-center">
-        <a class="btn btn-outline-primary" href="3-case/01-get-started/">Get Started</a>
+        <a class="btn btn-outline-primary" href="case/get-started/">Get Started</a>
       </div>
       </div>
   </div>
@@ -43,7 +43,7 @@ Already know what you want to make? Pick your starting point:
         <p class="card-text">Use open-source code to develop firmware for a keyboard.</p>
       </div>
       <div class="card-footer text-center">
-        <a class="btn btn-outline-primary" href="2-firmware/01-get-started/">Get Started</a>
+        <a class="btn btn-outline-primary" href="firmware/get-started/">Get Started</a>
       </div>
     </div>
   </div>

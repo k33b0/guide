@@ -36,7 +36,7 @@ Design and downloadable files live in the `docs/download/` folder.
 
 ### Licence
 
-By contributing, you agree that your work is released under the same licence as the rest of the guide (see [LICENCE.md](LICENCE.md)):
+By contributing, you agree that your work is released under the same licence as the rest of the guide (see [LICENSE.md](LICENSE.md)):
 
 - Text, illustrations, photographs and annotations: [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.md).
 - Hardware design material: [CERN-OHL-P-2.0](LICENSE-CERN-OHL-P-2.md).

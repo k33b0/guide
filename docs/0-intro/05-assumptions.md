@@ -22,7 +22,7 @@ As optionals we will account for 1U keys instead of the 3 &times; 2U keys on a k
     However, in the age of AI many developers have made *vibe-coded* variants, and you're welcome to use these. But they're a dime a dozen now and really impossible to list as sure-bet alternatives.
 
 !!! Download
-    [KLE](https://keyboard-layout-editor.com) file for this can be downloaded from [kle-render-display.json5](../../download/kle-render-display.json5)
+    [KLE](https://keyboard-layout-editor.com) file for this can be downloaded from [kle-render-display.json5](../download/kle-render-display.json5)
 
 ??? Source
     ```json5

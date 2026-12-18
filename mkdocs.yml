@@ -44,7 +44,6 @@ plugins:
   - search
   - strip-number-prefix:
       pattern: '^\d+-'
-      strip_links: true
 markdown_extensions:
   - admonition
   - pymdownx.highlight
