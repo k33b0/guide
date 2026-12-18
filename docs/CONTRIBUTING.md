@@ -156,7 +156,7 @@ Every image must be optimised before it's committed. Readers are often on phones
 
 The site follows the reader's system setting (`prefers-color-scheme`), so every image has to be readable on both a light and a dark page. Use one of these three approaches.
 
-#### 1. SVG that restyles itself (preferred for diagrams)
+#### <i class="fas">1</i>. SVG that restyles itself (preferred for diagrams)
 
 Put the colours in a `<style>` block inside the SVG and override them in a `prefers-color-scheme: dark` media query. One file serves both modes.
 
@@ -179,7 +179,7 @@ Put the colours in a `<style>` block inside the SVG and override them in a `pref
 
 Don't give the SVG a solid background. Any text halo or outline colour (such as a white `stroke` behind labels) has to switch in the dark block too.
 
-#### 2. Two images in a `<picture>` element
+#### <i class="fas">2</i>. Two images in a `<picture>` element
 
 Export a light and a dark version and let the browser pick. Name them with the `-w` (light page) and `-b` (dark page) suffixes, as the card images on the home page do.
 
@@ -194,7 +194,7 @@ Paths in raw HTML are **not** rewritten by MkDocs, so they are relative to the p
 
 For application screenshots capture one with the application in its light theme and one in its dark theme.
 
-#### 3. Transparent PNG that works on both
+#### <i class="fas">3</i>. Transparent PNG that works on both
 
 A single PNG with a transparent background, using only colours that have enough contrast on both white and near-black, such as mid-tone blues, oranges and greys. Avoid pure black or pure white lines and text, and thin hairlines. Check it on both page colours before you commit.
 
