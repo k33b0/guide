@@ -172,6 +172,10 @@ img {
 
 // ----- Theme specific -----
 
+.footing {
+  border-top: var(--#{$prefix}border-width) solid var(--#{$prefix}border-color);
+}
+
 .footnote {
   li {
     font-size: 80%;
