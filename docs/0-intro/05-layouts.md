@@ -303,7 +303,7 @@ The physical layout also changes by region. Each standard changes the shape or t
 - ANSI (American National Standards Institute): the US layout. It has a wide, one-row Enter key and a long left Shift key.
 - ISO (International Organization for Standardization): the layout in most of Europe. It has a tall, L-shaped Enter key, a short left Shift key, and one more key between left Shift and Z.
 - JIS (Japanese Industrial Standards): the Japanese layout. It has a tall Enter key like ISO, and a short space bar with extra keys on both sides to change the input mode.
-- KS (Korean Standard): the Korean layout. It adds Hanja and Han/Yeong keys next to a short space bar.
+- KS (Korean Standard): the Korean layout. It adds Hanja and Han/Yeong keys next to a short space bar. It also features the humorously named Big Ass Enter key (BAE key).
 
 |  |  | 
 |:---:|:---:|

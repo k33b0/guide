@@ -41,20 +41,20 @@
     <use href="#y" class="o" />
   </g>
   <pattern id="tf" class="t" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)" stroke-width="0">
-    <line x1="0" y1="4" x2="8" y2="4" stroke-width="3" />
+    <line x1="0" y1="4" x2="8" y2="4" stroke-width="1.5" />
   </pattern>
   <pattern id="bf" class="b" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)" stroke-width="0">
-    <line x1="4" y1="8" x2="4" y2="0" stroke-width="3" />
+    <line x1="4" y1="8" x2="4" y2="0" stroke-width="1.5" />
   </pattern>
   <pattern id="pf" class="p" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-60)" stroke-width="0">
-    <line x1="0" y1="4" x2="8" y2="4" stroke-width="3" />
+    <line x1="0" y1="4" x2="8" y2="4" stroke-width="1.5" />
   </pattern>
   <pattern id="ef" class="e" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(60)" stroke-width="0">
-    <line x1="0" y1="4" x2="8" y2="4" stroke-width="3" />
+    <line x1="0" y1="4" x2="8" y2="4" stroke-width="1.5" />
   </pattern>
   <pattern id="wf" class="w" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)" stroke-width="0">
     <rect width="8" height="8" />
-    <line x1="0" y1="4" x2="8" y2="4" stroke-width="3" />
+    <line x1="0" y1="4" x2="8" y2="4" stroke-width="1.5" />
   </pattern>
 </defs>
 <g id="pcb">

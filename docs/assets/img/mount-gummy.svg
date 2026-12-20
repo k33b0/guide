@@ -52,17 +52,17 @@
     <circle cx="3" cy="3" r="2.5" stroke-width="1" />
   </pattern>
   <pattern id="tf" class="t" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)" stroke-width="0">
-    <line x1="0" y1="4" x2="8" y2="4" stroke-width="3" />
+    <line x1="0" y1="4" x2="8" y2="4" stroke-width="1.5" />
   </pattern>
   <pattern id="pf" class="p" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-60)" stroke-width="0">
-    <line x1="0" y1="4" x2="8" y2="4" stroke-width="3" />
+    <line x1="0" y1="4" x2="8" y2="4" stroke-width="1.5" />
   </pattern>
   <pattern id="ef" class="e" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(60)" stroke-width="0">
-    <line x1="0" y1="4" x2="8" y2="4" stroke-width="3" />
+    <line x1="0" y1="4" x2="8" y2="4" stroke-width="1.5" />
   </pattern>
   <pattern id="wf" class="w" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)" stroke-width="0">
     <rect width="8" height="8" />
-    <line x1="0" y1="4" x2="8" y2="4" stroke-width="3" />
+    <line x1="0" y1="4" x2="8" y2="4" stroke-width="1.5" />
   </pattern>
   <!-- <rect id="pr" width="40" height="30" rx="5" fill="url(#ff)" /> -->
    <circle id="pr" cx="17.5" xy="17.5" r="17" fill="url(#ff)" />
@@ -90,8 +90,8 @@
   <text class="bold" x="50" y="100">Top</text>
   <text class="bold fade" x="290" y="109">Plate</text>
   <text class="bold fade" x="290" y="160">PCB</text>
-  <text class="bold red fade" x="473" y="10">O-ring</text>
-  <line class="out fade" x1="473" x2="473" y1="25" y2="130" />
-  <line class="inr fade" x1="473" x2="473" y1="25" y2="130" stroke-dasharray="2 5" />
+  <text class="bold red fade" x="443" y="10">O-ring</text>
+  <line class="out fade" x1="443" x2="473" y1="25" y2="130" />
+  <line class="inr fade" x1="443" x2="473" y1="25" y2="130" stroke-dasharray="2 5" />
 </g>
 </svg>
