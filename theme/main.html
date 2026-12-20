@@ -212,7 +212,7 @@
   {%- endfor %}
 
   {%- if page and page.meta.js %}
-    {%- for js in page.meta.js %}
+    {%- for js in ([page.meta.js] if page.meta.js is string else page.meta.js) %}
   <script src="{{ js|url }}"></script>
     {%- endfor %}
   {%- endif %}
