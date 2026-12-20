@@ -6,7 +6,7 @@ style: >-
   }
 ---
 
-# Assumptions & Requirements
+# This Build: <small>Assumptions & Requirements</small>
 
 For this guide we'll build a standard numerical pad (*numpad*).
 

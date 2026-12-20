@@ -38,25 +38,42 @@
 
 // ----- Sidebar <details><summary> -----
 
-#sidebar summary {
-  list-style: none;
-  cursor: pointer;
+#sidebar {
+  
+  summary {
+    list-style: none;
+    cursor: pointer;
 
-  &::-webkit-details-marker {
-    display: none;
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      font: var(--fa-font-solid);
+      content: "\f0da";
+      display: inline-block;
+      width: 1em;
+    }
   }
 
-  &::before {
-    font: var(--fa-font-solid);
-    content: "\f0da";
-    display: inline-block;
-    width: 1em;
+  details[open] > summary::before {
+    content: "\f0d7";
+  }
+
+  .nav-link {
+    transition: background-color 150ms, color 150ms;
+
+    &.active {
+      color: var(--#{$prefix}primary-text-emphasis);
+      background-color: var(--#{$prefix}primary-bg-subtle);
+      padding-left: 0.25rem !important;
+      border-radius: 0 var(--#{$prefix}border-radius) var(--#{$prefix}border-radius) 0;
+      font-weight: 600;
+    }
+
   }
 }
 
-#sidebar details[open] > summary::before {
-  content: "\f0d7";
-}
 
 // ----- HTML overrides for better reading -----
 
@@ -84,35 +101,30 @@ main img {
   }
 }
 
-@import "bootstrap/scss/functions";
-@import "bootstrap/scss/variables";
-@import "bootstrap/scss/variables-dark";
-@import "bootstrap/scss/mixins/color-mode";
-
 // Convert box-shadow to drop-shadow.
 @function to-drop-shadow($shadow, $color: null) {
-    @return
-        nth($shadow, 1)
-        nth($shadow, 2)
-        (nth($shadow, 3) * .5)
-        if($color == null, nth($shadow, 4), $color);
+  @return
+    nth($shadow, 1)
+    nth($shadow, 2)
+    (nth($shadow, 3) * .5)
+    if($color == null, nth($shadow, 4), $color);
 }
 
 // Light mode.
 :root,
 [data-bs-theme="light"] {
-    --#{$prefix}drop-shadow: #{to-drop-shadow($box-shadow)};
-    --#{$prefix}drop-shadow-sm: #{to-drop-shadow($box-shadow-sm)};
-    --#{$prefix}drop-shadow-lg: #{to-drop-shadow($box-shadow-lg)};
+  --#{$prefix}drop-shadow: #{to-drop-shadow($box-shadow)};
+  --#{$prefix}drop-shadow-sm: #{to-drop-shadow($box-shadow-sm)};
+  --#{$prefix}drop-shadow-lg: #{to-drop-shadow($box-shadow-lg)};
 }
 
 // Dark mode.
 @if $enable-dark-mode {
-    @include color-mode(dark, true) {
-        --#{$prefix}drop-shadow: #{to-drop-shadow($box-shadow, rgba($black, .45))};
-        --#{$prefix}drop-shadow-sm: #{to-drop-shadow($box-shadow-sm, rgba($black, .225))};
-        --#{$prefix}drop-shadow-lg: #{to-drop-shadow($box-shadow-lg, rgba($black, .525))};
-    }
+  @include color-mode(dark, true) {
+    --#{$prefix}drop-shadow: #{to-drop-shadow($box-shadow, rgba($black, .45))};
+    --#{$prefix}drop-shadow-sm: #{to-drop-shadow($box-shadow-sm, rgba($black, .225))};
+    --#{$prefix}drop-shadow-lg: #{to-drop-shadow($box-shadow-lg, rgba($black, .525))};
+  }
 }
 
 // Override Bootstrap shadow utilities for images.
@@ -214,6 +226,47 @@ img {
     }
     &.darken {
       filter: brightness(.8) contrast(1.2);
+    }
+  }
+}
+
+blockquote {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.5rem 1.5rem;
+  // margin: 2rem 0;
+  border: 0;
+  background-color: rgba(var(--bs-primary-rgb), 0.033);
+  border-radius: 0.5rem 0.5rem;
+  font-style: oblique;
+
+  &::before,
+  &::after {
+    position: absolute;
+    font-family: var(--#{$prefix}font-serif, serif), serif;
+    font-size: 4rem;
+    font-style: normal;
+    line-height: 1;
+    color: rgba(var(--bs-primary-rgb), 0.2);
+  }
+
+  &::before {
+    content: "\201C";
+    left: 0.75rem;
+    top: 0.4rem;
+  }
+
+  &::after {
+    content: "\201D";
+    right: 0.75rem;
+    bottom: -1.6rem;
+  }
+
+  & p {
+    line-height: 1.5;
+    padding: 0;
+
+    &:last-of-type {
+      margin-bottom: 0;
     }
   }
 }

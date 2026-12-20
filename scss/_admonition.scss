@@ -16,6 +16,7 @@ $admonition-types: (
   quote:    ((quote, cite),                  secondary, "\f10d"),  // quote-left
   download: ((download, resource, get),      none,      "\f019"),  // download
   tool:     ((tool),                         info,      "\f6e3"),  // hammer
+  source:   ((source, file),                 light,      "\f15b"),  // file
 );
 
 $admonition-icon-width: 1.25em;

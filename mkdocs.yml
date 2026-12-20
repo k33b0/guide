@@ -67,9 +67,11 @@ hooks:
 extra:
   sections:
     0-intro: Start here
+    0-intro/05-decisions: Decisions
     1-pcb: PCB
     2-case: Case
     3-firmware: Firmware
+
   css:
     bootstrap:
       url: "https://cdn.jsdelivr.net/gh/silvinor/bootlace@5.3.9/dist/css/bootlace.min.css"
