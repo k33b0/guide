@@ -15,7 +15,7 @@ Already know what you want to make? Pick your starting point:
     <div class="card h-100 rounded-4">
       <img class="card-img-top shadow" src="assets/img/card-pcb.svg">
       <div class="card-body">
-        <h5 class="card-title"><i class="far fa-square"></i> PCB</h5>
+        <h5 class="card-title"><i class="fas fa-microchip"></i> PCB</h5>
         <p class="card-text">Designing a keyboard PCB with KiCAD.</p>
       </div>
       <div class="card-footer text-center">
@@ -39,7 +39,7 @@ Already know what you want to make? Pick your starting point:
     <div class="card h-100 rounded-4">
       <img class="card-img-top shadow" src="assets/img/card-fw.svg">
       <div class="card-body">
-        <h5 class="card-title"><i class="fas fa-microchip"></i> Firmware</h5>
+        <h5 class="card-title"><i class="fas fa-code"></i> Firmware</h5>
         <p class="card-text">Use open-source code to develop firmware for a keyboard.</p>
       </div>
       <div class="card-footer text-center">

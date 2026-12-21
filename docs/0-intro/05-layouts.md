@@ -30,7 +30,7 @@ A full-size layout is what most commercial and office keyboards use. In the cust
 
 The 104-key layout is the standard US (ANSI) full-size keyboard. It's derived from the 101-key layout of the IBM Model M from the mid-1980s. With Windows 95, commercial keyboards added two Windows keys and a Menu key, and the total became 104. The ISO version has 105 keys.
 
-![](../assets/img/layout-104.png){: .invert .shadow .zoomable}
+![](../assets/img/0/5/layout-104.png){: .invert .shadow}
 
 ??? Source "KLE"
     ```json5
@@ -46,7 +46,7 @@ The 104-key layout is the standard US (ANSI) full-size keyboard. It's derived fr
 
 This layout adds four additional keys above the number pad, where most 104-key boards put the lock indicator lights. These are usually mapped to media keys (play/pause, mute, volume down and volume up).
 
-![](../assets/img/layout-108.png){: .invert .shadow .zoomable}
+![](../assets/img/0/5/layout-108.png){: .invert .shadow}
 
 ??? Source "KLE"
     ```json5
@@ -66,7 +66,7 @@ These layouts intend to keep the number pad but remove most of the navigation cl
 
 This layout keeps the gaps between the key groups, like a full-size board. The arrow keys sit below a shorter right Shift key, and one column of navigation keys sits between the main keys and the number pad. The arrow keys are usually offset slightly downward.
 
-![](../assets/img/layout-102.png){: .invert .shadow .zoomable}
+![](../assets/img/0/5/layout-102.png){: .invert .shadow}
 
 ??? Source "KLE"
     ```json5
@@ -84,7 +84,7 @@ This layout keeps the gaps between the key groups, like a full-size board. The a
 
 This layout removes the middle cluster - the number pad sits directly to the right of the main keys. The navigation functions move to the number pad (usually toggled with the Num Lock key) or to a layer.
 
-![](../assets/img/layout-99.png){: .invert .shadow .zoomable}
+![](../assets/img/0/5/layout-99.png){: .invert .shadow}
 
 ??? Source "KLE"
     ```json5
@@ -102,7 +102,7 @@ This layout removes the middle cluster - the number pad sits directly to the rig
 
 This layout is a "compact"/compressed version of the 98% that removes all the gaps. The navigation keys move to the top right row, along the F-row.
 
-![](../assets/img/layout-100.png){: .invert .shadow .zoomable}
+![](../assets/img/0/5/layout-100.png){: .invert .shadow}
 
 ??? Source "KLE"
     ```json5
@@ -122,7 +122,7 @@ A ten-key-less (TKL) board removes the number pad from the full-size, which some
 
 The standard TKL has 87 keys in ANSI (88 in ISO). It keeps the function row, the navigation cluster and the arrow keys. Interestingly, this layout first appeared in 1986 with the IBM Model M Space Saving Keyboard (SSK).
 
-![](../assets/img/layout-87.png){: .invert .shadow .zoomable}
+![](../assets/img/0/5/layout-87.png){: .invert .shadow}
 
 ??? Source "KLE"
     ```json5
@@ -138,7 +138,7 @@ The standard TKL has 87 keys in ANSI (88 in ISO). It keeps the function row, the
 
 This variant adds an extra key, usually called the "F13" key. Many custom boards use this layout as it adds an extra button for macros, or replaces the key with a rotary encoder.
 
-![](../assets/img/layout-88.png){: .invert .shadow .zoomable}
+![](../assets/img/0/5/layout-88.png){: .invert .shadow}
 
 ??? Source "KLE"
     ```json5
@@ -156,7 +156,7 @@ This size keeps the function row and the arrow keys, but removes the gaps and mo
 
 Usually the arrow keys borrow from the 980/1800 position with the shorter right Shift key, but this is not a standardised layout - many variations of this layout exist but can generally be seen as a 65% with function row *(F-row)*.
 
-![](../assets/img/layout-82.png){: .invert .shadow .zoomable}
+![](../assets/img/0/5/layout-82.png){: .invert .shadow}
 
 ??? Source "KLE"
     ```json5
@@ -174,7 +174,7 @@ Usually the arrow keys borrow from the 980/1800 position with the shorter right 
 
 A 65% board is a 60% board with arrow keys and one column of navigation keys. It has no F-row.
 
-![](../assets/img/layout-68.png){: .invert .shadow .zoomable}
+![](../assets/img/0/5/layout-68.png){: .invert .shadow}
 
 ??? Source "KLE"
     ```json5
@@ -193,7 +193,7 @@ A 60% board keeps only the alphanumeric keys and the modifier keys. It has no fu
 
 The standard 60% has 61 keys. The name "Poker" comes from the Vortex Poker, an early and popular 60% board.
 
-![](../assets/img/layout-61.png){: .invert .shadow .zoomable}
+![](../assets/img/0/5/layout-61.png){: .invert .shadow}
 
 ??? Source "KLE"
     ```json5
@@ -208,7 +208,7 @@ The standard 60% has 61 keys. The name "Poker" comes from the Vortex Poker, an e
 
 This variant splits the right Shift key to add a dedicated Fn key.
 
-![](../assets/img/layout-62.png){: .invert .shadow .zoomable}
+![](../assets/img/0/5/layout-62.png){: .invert .shadow}
 
 ??? Source "KLE"
     ```json5
@@ -223,7 +223,7 @@ This variant splits the right Shift key to add a dedicated Fn key.
 
 This variant fits arrow keys into the 60% size. To make space, it shortens the right Shift key and the ZXCV-row is moved ¼U left.
 
-![](../assets/img/layout-64.png){: .invert .shadow .zoomable}
+![](../assets/img/0/5/layout-64.png){: .invert .shadow}
 
 ??? Source "KLE"
     ```json5
@@ -242,7 +242,7 @@ A 40% board also removes the number row. You reach the numbers and symbols on a 
 
 The Minivan is a 40% board from TheVan Keyboards. It keeps the arrow keys, and it splits the space bar into several keys. These extra keys often hold the layer keys.
 
-![](../assets/img/layout-45.png){: .invert .shadow .zoomable}
+![](../assets/img/0/5/layout-45.png){: .invert .shadow}
 
 ??? Source "KLE"
     ```json5
@@ -256,7 +256,7 @@ The Minivan is a 40% board from TheVan Keyboards. It keeps the arrow keys, and i
 
 This 42-key layout also uses a split space bar and keeps the arrow keys.
 
-![](../assets/img/layout-42.png){: .invert .shadow .zoomable}
+![](../assets/img/0/5/layout-42.png){: .invert .shadow}
 
 ??? Source "KLE"
     ```json5
@@ -270,7 +270,7 @@ This 42-key layout also uses a split space bar and keeps the arrow keys.
 
 A numpad is a separate board with only the number pad keys. You can use one next to a TKL or smaller board, for example for data entry or spreadsheets. This example adds Esc and three media keys at the F-row.
 
-![](../assets/img/layout-21.png){: .invert .shadow .zoomable}
+![](../assets/img/0/5/layout-21.png){: .invert .shadow}
 
 ??? Source "KLE"
     ```json5
@@ -286,7 +286,7 @@ A numpad is a separate board with only the number pad keys. You can use one next
 
 A macro pad is a small grid of keys that you program for shortcuts or macros. Sizes vary. This example has nine keys in a 3 by 3 grid.
 
-![](../assets/img/layout-9.png){: .invert .shadow .zoomable}
+![](../assets/img/0/5/layout-9.png){: .invert .shadow}
 
 ??? Source "KLE"
     ```json5
@@ -307,8 +307,8 @@ The physical layout also changes by region. Each standard changes the shape or t
 
 |  |  | 
 |:---:|:---:|
-| **ANSI** ![](../assets/img/layout-ansi.png){: .invert .shadow .zoomable} | **ISO** ![](../assets/img/layout-iso.png){: .invert .shadow .zoomable} |
-| **JIS** ![](../assets/img/layout-jis.png){: .invert .shadow .zoomable} | **KS** ![](../assets/img/layout-ks.png){: .invert .shadow .zoomable} |
+| **ANSI** ![](../assets/img/0/5/layout-ansi.png){: .invert .shadow} | **ISO** ![](../assets/img/0/5/layout-iso.png){: .invert .shadow} |
+| **JIS** ![](../assets/img/0/5/layout-jis.png){: .invert .shadow} | **KS** ![](../assets/img/0/5/layout-ks.png){: .invert .shadow} |
 
 ??? Source "KLE<small>: ISO</small>"
     ```json5

@@ -15,7 +15,7 @@ This will use standard MX-style switches, with standard MX-Keycaps, giving us a 
 We will build a standard 17-key pad, with an additional 4-key top row (F-row) - that we will use for an Escape key and standard media controls.
 As optionals we will account for 1U keys instead of the 3 &times; 2U keys on a key pad.
 
-![](../assets/img/kle-render-display.png){: .invert .shadow}
+![](../assets/img/0/9/kle-render-display.png){: .invert .shadow}
 
 !!! Tool "KLE" 
     Most custom keyboard makers use the venerable online tool [Keyboard Layout Editor](https://www.keyboard-layout-editor.com), developed back in 2013 by [Ian Prest](https://github.com/ijprest/keyboard-layout-editor). Yes, it's showing its age, but was licenced under a non permissive licence, that specifically prohibits forking and re-editing. The original author does not seem to be interested in maintaining it, so it's considered <abbr title="Open-source software whose owners neither actively maintain it nor permit the community to assume its maintainership, effectively holding the project's future development hostage.">Hostageware</abbr>[^1].  
@@ -31,7 +31,7 @@ As optionals we will account for 1U keys instead of the 3 &times; 2U keys on a k
     ["7\nHome","8\n<i class='fa fa-arrow-up'></i>","9\nPgUp",{h:2},"+"],
     ["4\n<i class='fa fa-arrow-left'></i>",{n:true},"5","6\n<i class='fa fa-arrow-right'></i>"],
     ["1\nEnd","2\n<i class='fa fa-arrow-down'></i>","3\nPgDn",{h:2},"Enter"],
-    [{w:2},"0\nIns",".\nDel"]
+    [{w:2,_rs:180},"0\nIns",".\nDel"]
     ```
 
 [^1]: That is an opinion of the authors of this guide.
