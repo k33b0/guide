@@ -34,4 +34,6 @@ As optionals we will account for 1U keys instead of the 3 &times; 2U keys on a k
     [{w:2,_rs:180},"0\nIns",".\nDel"]
     ```
 
+<i class="asterism fas">*</i>
+
 [^1]: That is an opinion of the authors of this guide.

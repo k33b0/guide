@@ -337,3 +337,4 @@ The physical layout also changes by region. Each standard changes the shape or t
     [{w:1.25},"Ctrl",{w:1.25},"Win",{w:1.25},"Alt","한자",{w:4.25},"","한/영",{w:1.25},"Alt",{w:1.25},"Win",{w:1.25},"Menu",{w:1.25},"Ctrl"]
     ```
 
+<i class="asterism fas">*</i>

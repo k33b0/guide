@@ -46,5 +46,7 @@ If you're doing PCB work then you'll most likely need a good multimeter.
     Any electrical work is life-threateningly dangerous for the uninformed.
     This guide assume you have at least a basic knowledge of what voltages are involved in a circuit. If not, please **<i class="fa-regular fa-hand"></i> STOP** and come back to it when you know more.
 
+<i class="asterism fas">*</i>
+
 [^1]: Older tool - and hosted on an unsecured website. Not recommended for use.
 [^2]: These tools update frequently and automatically. The screenshots were taken around December 2026.

@@ -23,3 +23,5 @@ Everything here is open source: the tools, the guide, and the design files.
 
 !!! Info "Standing on the shoulders of others"
     This guide wouldn't exist without the people who wrote theirs first: [ai03's wiki](https://wiki.ai03.com/), [ruiqimao's keyboard PCB guide](https://github.com/ruiqimao/keyboard-pcb-guide), [ai03's keyboard PCB guide](https://github.com/ai03-2725/ai03-keyboard-pcb-guide) and [ebastler's ZMK design guide](https://github.com/ebastler/zmk-designguide). Read them too. They go deep where this guide stays practical.
+
+<i class="asterism fas">*</i>

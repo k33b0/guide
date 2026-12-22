@@ -195,9 +195,9 @@ These are especially useful as adding or remove tadpoles can change the feel of 
 Small T-shaped tabs stick out from the edge of the plate, like the tabs on a file folder. A medium-sized rubber O-ring is fitted over each tab. This assembly sits between the top frame and the bottom case, and the O-ring forms the buffer above and below each tab.
 
 !!! Info
-    Do not confuse this mount with the gummy O-ring mount below.
+    Do not confuse this mount with the gummy O-ring mount below. These are a set of short o-rings that wrap around tabs on the plate.
 
-O-rings are cheap standard parts, and they are easy to replace. But the plate needs custom tabs, and the case needs slots that fit the tabs and their O-rings.
+O-rings are cheap standard parts, and they are easy to replace.
 
 #### Other types
 
@@ -272,3 +272,5 @@ Spread the mounting points evenly across the plate, so that each point carries a
 Keys near a mounting point feel stiffer than the other keys. Since the space bar is pressed more often than almost any other key, you'd want to consider not placing mounting points directly near the space bar switch. Rigid space bars tend to feel unnecessarily hard, and loud.
 
 When possible, move the mounting points away from the space bar switch. If balance needs a point near the bottom center of the plate, move it to one side. If you can, put it between the space bar and the modifier keys next to it.
+
+<i class="asterism fas">*</i>

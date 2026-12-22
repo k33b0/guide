@@ -68,7 +68,7 @@
     <rect width="8" height="8" />
     <line x1="0" y1="4" x2="8" y2="4" stroke-width="1.5" />
   </pattern>
-  <path id="pr" d="M10,0 10,40 0,40 0,50 15,65 25,65 40,50 40,40 30,40 30,0 Z" fill="url(#ff)" />
+  <path id="pr" d="M15,0 10,5 10,40 2,40 0,42 0,50 15,65 25,65 40,50 40,42 38,40 30,40 30,5 25,0 Z" fill="url(#ff)" />
 </defs>
 <g id="pcb">
   <path d="M105,150 475,150 475,166 105,166 Z" fill="url(#ef)" />

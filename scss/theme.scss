@@ -64,8 +64,8 @@
     transition: background-color 150ms, color 150ms;
 
     &.active {
-      color: var(--#{$prefix}primary-text-emphasis);
-      background-color: var(--#{$prefix}primary-bg-subtle);
+      color: var(--#{$prefix}success-text-emphasis);
+      background-color: var(--#{$prefix}success-bg-subtle);
       padding-left: 0.25rem !important;
       border-radius: 0 var(--#{$prefix}border-radius) var(--#{$prefix}border-radius) 0;
       font-weight: 600;
@@ -228,6 +228,12 @@ img {
       filter: brightness(.8) contrast(1.2);
     }
   }
+}
+
+.asterism {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 blockquote {

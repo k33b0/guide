@@ -51,3 +51,5 @@ The guide uses the same box types the same way everywhere:
 
 ??? Note "Going deeper (click to open)"
     A collapsed box holds optional detail. Open it if you're curious, skip it if you're not.
+
+<i class="asterism fas">*</i>
