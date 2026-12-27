@@ -34,8 +34,8 @@ You measure this box in key units. One unit (1u) is 19.05 mm (0.75 in), the dist
 - **Height:** 6.25 × 19.05 mm = 119.0625 mm (4.6875 in). FreeCAD rounds this to three decimal places and shows 119.062 mm (4.688 in).
 
 <picture class="d-block mx-auto w640">
-  <source srcset="../../assets/img/2/2/init-frame-b.jpg" media="(prefers-color-scheme: dark)">
-  <img src="../../assets/img/2/2/init-frame-w.jpg" class="w640">
+  <source srcset="../../assets/img/2/2/ss01-b.jpg" media="(prefers-color-scheme: dark)">
+  <img src="../../assets/img/2/2/ss01-w.jpg" class="w640">
 </picture>
 
 Next, draw the tabs that hold the gaskets, because this design uses a gasket mount. Also leave space for the UDB module, which sits at the back of the case, in the center.
@@ -49,16 +49,11 @@ Next, draw the tabs that hold the gaskets, because this design uses a gasket mou
 !!! Tip "Draw construction geometry first"
     Draw the layout with construction geometry first. If you need a whole line in the final shape, toggle that line to *defining geometry* (lines that become part of the solid). If you need only part of a line, draw a new defining line over that part. Do not draw a defining line over the full length of a construction line, as selecting them will be problematic.
 
-<picture class="d-block mx-auto w640">
-  <source srcset="../../assets/img/2/2/plate-shape-b.jpg" media="(prefers-color-scheme: dark)">
-  <img src="../../assets/img/2/2/plate-shape-w.jpg" class="w640">
-</picture>
-
 Once the base shape is defined we can create the body using the Pad function. For the plate we'll create a pad with the length of -1.5 mm (extruding downwards).
 
 <picture class="d-block mx-auto w640">
-  <source srcset="../../assets/img/2/2/plate-base-b.jpg" media="(prefers-color-scheme: dark)">
-  <img src="../../assets/img/2/2/plate-base-w.jpg" class="w640">
+  <source srcset="../../assets/img/2/2/ss02-b.jpg" media="(prefers-color-scheme: dark)">
+  <img src="../../assets/img/2/2/ss02-w.jpg" class="w640">
 </picture>
 
 ## <i class="fas">2</i>. Layout import
@@ -136,8 +131,8 @@ Next, import the DXF file into FreeCAD. Use a new, separate document for the imp
 The DXF Import dialog opens and asks how to import the file (*Import as*). In this example, we select "Fused Part shapes (fastest)", because we need only the dimensions of the cutouts.
 
 <picture class="d-block mx-auto w640">
-  <source srcset="../../assets/img/2/2/import-step-1-b.jpg" media="(prefers-color-scheme: dark)">
-  <img src="../../assets/img/2/2/import-step-1-w.jpg" class="w640">
+  <source srcset="../../assets/img/2/2/is1-b.jpg" media="(prefers-color-scheme: dark)">
+  <img src="../../assets/img/2/2/is1-w.jpg" class="w640">
 </picture>
 
 The import has two problems. First, the import is a "draft layer", but we need a *sketch*. Second, the import puts the top-left corner of the plate drawing at the origin, but we need the center of the plate at the origin.
@@ -172,8 +167,8 @@ Since we'll use this sketch to define a *pocket* (cut) in the plate file we need
 To fix this we will select all the unwanted and overlapping elements (*lines* and *arcs*) and toggle them to construction geometries. Then place new lines and arcs that define the combined shapes that your plate will need to host the switch options. (This is also a good time to round off any sharp edges.) Remember that lines cannot overlap, so if they do, it is better to mark the overlapping lines as construction geometries and redraw the combined line. Any line overlaps will result in *"line not closed"* errors later. You should at the end of this have a sketch that defines your switch cut outs.
 
 <picture class="d-block mx-auto w640">
-  <source srcset="../../assets/img/2/2/import-step-2-b.jpg" media="(prefers-color-scheme: dark)">
-  <img src="../../assets/img/2/2/import-step-2-w.jpg" class="w640">
+  <source srcset="../../assets/img/2/2/is2-b.jpg" media="(prefers-color-scheme: dark)">
+  <img src="../../assets/img/2/2/is2-w.jpg" class="w640">
 </picture>
 
 #### Copy the sketch
@@ -191,23 +186,46 @@ First, attach the sketch to a surface. For this use the *Attachment support* set
   <img src="../../assets/img/2/2/sketch-owner-w.jpg" class="w640">
 </picture>
 
+<picture class="d-block mx-auto w640">
+  <source srcset="../../assets/img/2/2/ss03-b.jpg" media="(prefers-color-scheme: dark)">
+  <img src="../../assets/img/2/2/ss03-w.jpg" class="w640">
+</picture>
+
 From there you can use the *pocket* tool to perform the switch cuts to the plate.
 
 <picture class="d-block mx-auto w640">
-  <source srcset="../../assets/img/2/2/plate-pocket-b.jpg" media="(prefers-color-scheme: dark)">
-  <img src="../../assets/img/2/2/plate-pocket-w.jpg" class="w640">
+  <source srcset="../../assets/img/2/2/ss04-b.jpg" media="(prefers-color-scheme: dark)">
+  <img src="../../assets/img/2/2/ss04-w.jpg" class="w640">
 </picture>
-
 
 ### <i class="fas">4</i>. Tiding up
 
 **Additional geometries.** From here we can add additional geometries you may want for the design. For this example we'll add some standoff screw positions (at 2.4mm diameter for a M2 screw clearance), and a 0.75 mm *chamfer*.  We do this with another sketch, and apply a new *pocket* to that, them apply the chamfer.
 
-On completion of these operations you will have a finished plate and can export it to a format that the plate cutter requires.
-
-<picture class="d-block mx-auto w960">
-  <source srcset="../../assets/img/2/2/plate-final-b.jpg" media="(prefers-color-scheme: dark)">
-  <img src="../../assets/img/2/2/plate-final-w.jpg" class="w960">
+<picture class="d-block mx-auto w640">
+  <source srcset="../../assets/img/2/2/ss05-b.jpg" media="(prefers-color-scheme: dark)">
+  <img src="../../assets/img/2/2/ss05-w.jpg" class="w640">
 </picture>
+
+<picture class="d-block mx-auto w640">
+  <source srcset="../../assets/img/2/2/ss06-b.jpg" media="(prefers-color-scheme: dark)">
+  <img src="../../assets/img/2/2/ss06-w.jpg" class="w640">
+</picture>
+
+**Installation niceties.** You can also implement geometries that make installation easier or neater - for example here we can create counter-sunk drilling for the screws used in the standoffs (because raised screws may interfere with the switches).
+
+<picture class="d-block mx-auto w640">
+  <source srcset="../../assets/img/2/2/ss07-b.jpg" media="(prefers-color-scheme: dark)">
+  <img src="../../assets/img/2/2/ss07-w.jpg" class="w640">
+</picture>
+
+**A touch of professionalism.** You should also consider geometries that add a touch of class - including rounding hard corners, adding branding and signature (logos, product names, etc.) geometries.
+
+<picture class="d-block mx-auto w640">
+  <source srcset="../../assets/img/2/2/ss08-b.jpg" media="(prefers-color-scheme: dark)">
+  <img src="../../assets/img/2/2/ss08-w.jpg" class="w640">
+</picture>
+
+On completion of these operations you will have a finished plate and can export it to a format that the plate cutter requires.
 
 <i class="asterism fas">*</i>
