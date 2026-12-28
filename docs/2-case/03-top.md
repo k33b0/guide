@@ -1,20 +1,15 @@
 ---
 title: Top
 style: >-
-  .w960, .w640, .w320 { max-width: 100%; border-radius: 10px; }
-  .w960 { width: 960px; }
-  .w640 { width: 640px; }
-  .w320 { width: 320px; }
-  .w32 { width: 32px; }
-  .highlight .err {
-    border: none !important;
-  }
+  .w960 { width: 960px; max-width: 100%; }
+  .w960 img { border-radius: 16px; }
   .i-container {
+    font-family: var(--bs-font-monospace);
     position: relative;
     display: inline-block;
   }
   .i-container span {
-    line-height: 1rem;
+    line-height: 1.1rem;
   }
   .i-text-br {
     position: absolute;
@@ -23,9 +18,11 @@ style: >-
   }
 ---
 
-# Top
+# Case Top
 
-## <i class="fas">1.</i> The frame
+## Part 1 - the necessary
+
+### <i class="fas">1.</i> The frame
 
 The top of the case frames the keys and holds the upper gaskets against the tabs on the plate. We start with the same working box that we used for the plate, so that the keys line up with the openings in the frame.
 
@@ -41,7 +38,7 @@ Use the *pad* tool and set the *direction* to *"Two sided"*. Pad the sketch 7.5 
 
 The frame is now 17.5 mm high. We specifically build with an over-under pad so that the XY plane marks the top of the plate. This makes further work easier as we're working from a known reference point.
 
-## <i class="fas">2.</i> Clearance for the plate
+### <i class="fas">2.</i> Clearance for the plate
 
 Turn the frame over. We need room for the plate and its gasket tabs under the front and back of the frame. We also need to clear the underside of the bar between the two openings. At this stage we will *not* account for the gasket yet.
 
@@ -55,7 +52,7 @@ Use the *pocket* tool to cut 10.5 mm from the bottom face. That's 10mm from the 
 
 This gives us a clear pocket for the plate to fit into.
 
-## <i class="fas">3.</i> Clearance for the bottom
+### <i class="fas">3.</i> Clearance for the bottom
 
 The bottom of the case fits inside the top. To give it a seat, we cut a step around the inside of the frame.
 
@@ -69,7 +66,7 @@ Apply a *pocket* 4.5 mm deep.
 
 You can now see the step along both sides of the frame. The ends of the screw tabs sit level with the step.
 
-## <i class="fas">4.</i> The screw tabs
+### <i class="fas">4.</i> The screw tabs
 
 Turn the frame the right way up. The screw tabs still extend to the top face, where they project into the openings for the keys.
 
@@ -81,7 +78,7 @@ Create a sketch on the top face. Trace the parts of the tabs that project into t
 
 The edges of both openings are now straight. Look just below them and you can still see the five tabs. The two cuts leave 4 mm of the original 17.5 mm thickness (17.5 mm − 4.5 mm − 9 mm).
 
-## <i class="fas">5.</i> Recesses for the gaskets
+### <i class="fas">5.</i> Recesses for the gaskets
 
 Turn the frame over again. The strips of foam that form the upper gaskets sit in shallow recesses above the tabs on the plate.
 
@@ -100,7 +97,7 @@ There is now 1.8 mm of space for the gaskets above the plate. This includes the 
 
     For this example, we use a strip of PORON&trade; foam that is 3 mm thick before assembly. We allow for 40% compression when we screw the case together. That leaves 60% of the original thickness, so we need 1.8 mm of space above the plate (3 mm × 0.6).
 
-## <i class="fas">6.</i> Case screws
+### <i class="fas">6.</i> Case screws
 
 We can now make the holes for the five screws that hold the two halves of the case together.
 
@@ -112,9 +109,16 @@ Select the *hole* tool. Set *Standard* to *ISO metric regular*, *Size* to *M2x0.
 
 {% dualImage "../../assets/img/2/3/ss12" "d-block mx-auto w960 i-container" "" "i-text-br" "Hole<br><i>Standard</i> = <b>ISO metric regular</b><br><i>Size</i> = <b>M2x0.4</b><br><i>Depth</i> = <b>5mm</b><br><i>Type</i> = <b>Clearance / Passthrough</b>" %}
 
-The holes pass through the tabs. To make room for the screw heads, sketch a 4 mm diameter circle around each hole on the top face of the frame. Use the same five centers and apply a *pocket* 9 mm deep. The cut stops at the top of each tab.
+The holes pass through the tabs.
 
-## <i class="fas">7.</i> The lower edge
+!!! Info ""
+    This this case, to make room for the screw heads, we've added a small 4 mm diameter circle around each hole on the top face of the frame to create a channel along the edge. This usually not needed, but has been added in the example to prevent the screw heads from scratching the inner surface.
+
+## Part 2 - The finishing touches
+
+From here we use our creative discretion to style the case.
+
+### <i class="fas">7.</i> <i class="fas fa-palette"></i> The lower edge
 
 To bevel the lower edge of the frame, select the four outside edges of the bottom face. Apply a 4 mm *chamfer*.
 
@@ -122,7 +126,7 @@ To bevel the lower edge of the frame, select the four outside edges of the botto
 
 The bevel runs all the way around the frame. The step on the inside stays square.
 
-## <i class="fas">8.</i> Outside corners
+### <i class="fas">8.</i> <i class="fas fa-palette"></i> Outside corners
 
 We can now round the four outside corners. Select the vertical edges at the corners and apply a *fillet* with a radius of 10 mm.
 
@@ -130,7 +134,7 @@ We can now round the four outside corners. Select the vertical edges at the corn
 
 Notice how the chamfer follows the curve around each corner.
 
-## <i class="fas">9.</i> Inside corners
+### <i class="fas">9.</i> <i class="fas fa-palette"></i> Inside corners
 
 Turn the frame over and look at the corners of the step that we cut in step 3. Select the four short vertical edges on the inside of the step.
 
@@ -138,7 +142,7 @@ Turn the frame over and look at the corners of the step that we cut in step 3. S
 
 Apply a 2 mm *fillet*. The recess for the bottom of the case now has a small radius in each corner.
 
-## <i class="fas">10.</i> Corners of the chamfer
+### <i class="fas">10.</i> <i class="fas fa-palette"></i> Corners of the chamfer
 
 Look at the outside of the same four corners. The chamfer still comes to a sharp point where the two sloping faces meet.
 
@@ -146,7 +150,7 @@ Look at the outside of the same four corners. The chamfer still comes to a sharp
 
 Select the short edges shown above and apply a 4 mm *fillet*. The bevel now curves from one side of the frame to the next.
 
-## <i class="fas">11.</i> Screw tab corners
+### <i class="fas">11.</i> Screw tab corners
 
 Where each screw tab joins the frame, there is a square corner on either side. Square corners cannot be milled, so we need to create rounding for these. Select the vertical edges at these joins and at the ends of the gasket recesses shown below.
 
@@ -154,7 +158,7 @@ Where each screw tab joins the frame, there is a square corner on either side. S
 
 Apply a 1 mm *fillet*. Each tab now curves into the wall of the frame on both sides.
 
-## <i class="fas">12.</i> Corners of the key openings
+### <i class="fas">12.</i> Corners of the key openings
 
 Next, round the corners of the two openings for the keys. Each opening has four inside corners. Remember to include the corners at both ends of the bar.
 
@@ -162,7 +166,7 @@ Next, round the corners of the two openings for the keys. Each opening has four 
 
 Apply a 1 mm *fillet* to the eight vertical edges. This leaves a small radius in each corner of the two openings.
 
-## <i class="fas">13.</i> The front edge
+### <i class="fas">13.</i> <i class="fas fa-palette"></i> The front edge
 
 We want the top of the front rail to slope down towards the typist. The *chamfer* tool gave us a 45° bevel on the lower edge. For this much shallower cut, we can draw the slope in a sketch.
 
@@ -176,7 +180,7 @@ Use the *pocket* tool and set *Type* to *Through all*.
 
 The cut extends across the full width of the front rail. The sides and back of the frame stay at their original height.
 
-## <i class="fas">14.</i> Relief cuts
+### <i class="fas">14.</i> Relief cuts
 
 The crossbar between the two openings spans the full width of the keys, but it is less than 4 mm wide. We make three shallow cuts along its lower edge to help keep it straight after milling.
 

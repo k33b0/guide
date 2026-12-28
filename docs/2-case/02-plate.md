@@ -1,7 +1,8 @@
 ---
 title: Plate
 style: >-
-  .w960, .w640, .w320 { max-width: 100%; border-radius: 10px; }
+  .w960, .w640, .w320 { max-width: 100%; }
+  .w960 img, .w640 img, .w320 img { border-radius: 16px; }
   .w960 { width: 960px; }
   .w640 { width: 640px; }
   .w320 { width: 320px; }
@@ -12,9 +13,10 @@ style: >-
   .i-container {
     position: relative;
     display: inline-block;
+    font-family: var(--bs-font-monospace);
   }
   .i-container span {
-    line-height: 1rem;
+    line-height: 1.1rem;
   }
   /* .i-container img {
     display: block;
