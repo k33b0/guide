@@ -51,7 +51,7 @@ To be fair, discussions about wireless transmission and topics like signal propa
 
 ## Switches
 
-### <i class="fas">1</i>. Standard ("MX") size
+### <i class="fas">1.</i> Standard ("MX") size
 
 ![](../assets/img/0/4/sw-mx.png){: .icon .float-start .me-1} Standard "MX" switches use the same form factor as the Cherry MX switch. Cherry released the MX switch in the 1980s. After the patents expired, other manufacturers started to make compatible switches. Today, MX is the most common switch form factor in custom keyboards.
 
@@ -59,7 +59,7 @@ MX is a standard. All MX switches fit a 14 mm square plate cutout and use the sa
 
 MX switches come in two pin types. A 3-pin switch (also called plate-mount) has a center post and two metal pins. A 5-pin switch (also called PCB-mount) adds two plastic pegs that hold the switch straight without a plate. If your PCB has holes for the pegs, it accepts both types.
 
-### <i class="fas">2</i>. Low-profile
+### <i class="fas">2.</i> Low-profile
 
 ![](../assets/img/0/4/sw-lp.png){: .icon .float-start .me-1} **Low-profile switches are a category of switches rather than a single mechanical standard**. Unlike conventional MX-style switches, low-profile switches come in several distinct form factors, with different PCB footprints, mounting arrangements, stem geometries and keycap compatibility.
 
@@ -77,7 +77,7 @@ In comparison with standard "MX" sized switches, low-profile switches require co
 | Cherry       | MX Low Profile 2.0 | `MX LP 2.0` | MX cross    |
 | Cherry       | ML                 | `ML1A`      | Proprietary |
 
-### <i class="fas">3</i>. Other form-factors
+### <i class="fas">3.</i> Other form-factors
 
 **Medium-profile (MP) switches**
 
@@ -113,7 +113,7 @@ This guide considers these switch technologies to be **out of scope**{: .text-da
 
 ## Mounting options
 
-### <i class="fas">1</i>. Integrated plate {#integrated-plate}
+### <i class="fas">1.</i> Integrated plate {#integrated-plate}
 
 <img src="../../assets/img/0/4/mount-integrated.svg" alt="Integrated plate cross-section" class="mount-image zoomable" />
 
@@ -121,7 +121,7 @@ The top frame includes the cutouts for the switches. It is one part, milled from
 
 This design removes a part, so it is easier and cheaper to machine, and it gives the board a clean look. But the solution is rigid, so the typing feel is stiff. If the top frame is the only part that holds the assembly, the board also tends to be louder than buffered solutions.
 
-### <i class="fas">2</i>. Tray mount {#tray-mount}
+### <i class="fas">2.</i> Tray mount {#tray-mount}
 
 <img src="../../assets/img/0/4/mount-tray.svg" alt="Tray mount cross-section" class="mount-image zoomable" />
 
@@ -129,7 +129,7 @@ The PCB screws directly into threaded posts in the bottom of the case. The plate
 
 Many 60% cases use the same post positions *(following the venerable GH60 design)*, so one tray-mount case fits many PCBs. The case is also cheap *(because it is a single part)* and easy to machine. The disadvantage is a stiff typing feel, because the PCB screws directly into the case.
 
-### <i class="fas">3</i>. Sandwich mount {#sandwich-mount}
+### <i class="fas">3.</i> Sandwich mount {#sandwich-mount}
 
 <img src="../../assets/img/0/4/mount-sandwich.svg" alt="Sandwich mount cross-section" class="mount-image zoomable" />
 
@@ -137,7 +137,7 @@ The bottom case, the plate and the top frame stack on top of each other. Screws 
 
 A sandwich case is cheap and easy to design, and it suits laser-cut acrylic or 3D-printed layers. The case holds the plate around its full edge, so the sound and feel are consistent. The disadvantage is a stiff typing feel.
 
-### <i class="fas">4</i>. Top mount {#top-mount}
+### <i class="fas">4.</i> Top mount {#top-mount}
 
 <img src="../../assets/img/0/4/mount-top.svg" alt="Top mount cross-section" class="mount-image zoomable" />
 
@@ -145,7 +145,7 @@ Screws attach the plate to the underside of the top frame. The top frame then at
 
 Top mount gives a consistent sound and feel, and it allows many design variations. It works with both hard and soft plate materials. You will need a custom plate with mounting tabs that match your case.
 
-### <i class="fas">5</i>. Bottom mount {#bottom-mount}
+### <i class="fas">5.</i> Bottom mount {#bottom-mount}
 
 <img src="../../assets/img/0/4/mount-bottom.svg" alt="Bottom mount cross-section" class="mount-image zoomable" />
 
@@ -153,7 +153,7 @@ Screws attach the plate to the bottom case. Unlike a sandwich mount, the top fra
 
 Bottom mount gives a more consistent sound and feel than top mount. Like top mount, it needs a custom plate that matches your case.
 
-### <i class="fas">6</i>. Buffer-style (isolation) mount
+### <i class="fas">6.</i> Buffer-style (isolation) mount
 
 In a buffer-style mount, the plate *(or the PCB)* does not touch the case directly. A soft material sits between them and absorbs vibration.
 
@@ -215,7 +215,7 @@ Not every isolation mount uses a soft material. Some mounts use a spring, a magn
 
 Most of these solutions are rare and expensive, so this guide only lists them here and does not give them their own sections.
 
-### <i class="fas">7</i>. Gummy O-ring mount {#gummy-o-ring-mount}
+### <i class="fas">7.</i> Gummy O-ring mount {#gummy-o-ring-mount}
 
 <img src="../../assets/img/0/4/mount-gummy.svg" alt="Gummy O-ring mount cross-section" class="mount-image zoomable" />
 

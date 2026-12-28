@@ -1,7 +1,7 @@
 ---
 title: Plate
 style: >-
-  .w960, .w960, .w640, .w320 { max-width: 100%; border-radius: 10px; }
+  .w960, .w640, .w320 { max-width: 100%; border-radius: 10px; }
   .w960 { width: 960px; }
   .w640 { width: 640px; }
   .w320 { width: 320px; }
@@ -9,6 +9,27 @@ style: >-
   .highlight .err {
     border: none !important;
   }
+  .i-container {
+    position: relative;
+    display: inline-block;
+  }
+  .i-container span {
+    line-height: 1rem;
+  }
+  /* .i-container img {
+    display: block;
+  } */
+  .i-text-br {
+    position: absolute;
+    bottom: 2rem;
+    right: 4rem;
+  }
+  /* .i-text-c {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  } */
 ---
 
 # Plate
@@ -22,7 +43,7 @@ The plate is also the cheapest part to test. It is flat, so you can 3D print or 
 
 These are the steps that we used to make the example in this guide:
 
-## <i class="fas">1</i>. Plate shape
+## <i class="fas">1.</i> Plate shape
 
 We start with a new Parametric Body file, and then create a new sketch in the XY plane.
 
@@ -33,10 +54,7 @@ You measure this box in key units. One unit (1u) is 19.05 mm (0.75 in), the dist
 - **Width:** 4 × 19.05 mm = 76.2 mm (3.0 in)
 - **Height:** 6.25 × 19.05 mm = 119.0625 mm (4.6875 in). FreeCAD rounds this to three decimal places and shows 119.062 mm (4.688 in).
 
-<picture class="d-block mx-auto w640">
-  <source srcset="../../assets/img/2/2/ss01-b.jpg" media="(prefers-color-scheme: dark)">
-  <img src="../../assets/img/2/2/ss01-w.jpg" class="w640">
-</picture>
+{% dualImage "../../assets/img/2/2/ss01" "d-block mx-auto w960" %}
 
 Next, draw the tabs that hold the gaskets, because this design uses a gasket mount. Also leave space for the UDB module, which sits at the back of the case, in the center.
 
@@ -51,12 +69,9 @@ Next, draw the tabs that hold the gaskets, because this design uses a gasket mou
 
 Once the base shape is defined we can create the body using the Pad function. For the plate we'll create a pad with the length of -1.5 mm (extruding downwards).
 
-<picture class="d-block mx-auto w640">
-  <source srcset="../../assets/img/2/2/ss02-b.jpg" media="(prefers-color-scheme: dark)">
-  <img src="../../assets/img/2/2/ss02-w.jpg" class="w640">
-</picture>
+{% dualImage "../../assets/img/2/2/ss02" "d-block mx-auto w960 i-container" "" "i-text-br" "Pad<br><i>l</i> = <b>-1.5mm</b>" %}
 
-## <i class="fas">2</i>. Layout import
+## <i class="fas">2.</i> Layout import
 
 The plate has no switch cutouts yet. This is intentional. You can build the plate shape and the cutouts in a single sketch. Sometimes that makes sense, for example with a plate file from a vendor.
 
@@ -72,7 +87,7 @@ With the base shape done, you can add the switch cutouts. There are three ways t
 
 In this guide, we use the DXF import method.
 
-### 2.2. DXF Import
+### <i>2.2.</i> DXF Import
 
 A DXF (Drawing Exchange Format) file is a 2D vector drawing. Autodesk created the format for AutoCAD in 1982 and publishes its specification, so most CAD apps can import it, FreeCAD included.
 
@@ -130,33 +145,19 @@ Next, import the DXF file into FreeCAD. Use a new, separate document for the imp
 
 The DXF Import dialog opens and asks how to import the file (*Import as*). In this example, we select "Fused Part shapes (fastest)", because we need only the dimensions of the cutouts.
 
-<picture class="d-block mx-auto w640">
-  <source srcset="../../assets/img/2/2/is1-b.jpg" media="(prefers-color-scheme: dark)">
-  <img src="../../assets/img/2/2/is1-w.jpg" class="w640">
-</picture>
+{% dualImage "../../assets/img/2/2/is1" "d-block mx-auto w640" %}
 
 The import has two problems. First, the import is a "draft layer", but we need a *sketch*. Second, the import puts the top-left corner of the plate drawing at the origin, but we need the center of the plate at the origin.
 
-Fix the position first. Move the layer so that the center of the plate is at the origin. To find the center, measure the width and the height of the plate with the measure tool.
-<picture class="w32">
-  <source srcset="../../assets/img/2/2/btn-mes-b.jpg" media="(prefers-color-scheme: dark)">
-  <img src="../../assets/img/2/2/btn-mes-w.jpg" class="w32">
-</picture>
+Fix the position first. Move the layer so that the center of the plate is at the origin. To find the center, measure the width and the height of the plate with the measure tool. 
+{% dualImage "../../assets/img/2/2/btn-mes" "w32" "w32" %}
 In this example, the width is 76.200 mm (3.0 in) and the height is 119.062 mm (4.688 in).
 
 We then use these measurements to change the position of the draft by halving the dimensions.
 
-<picture class="d-block mx-auto w320">
-  <source srcset="../../assets/img/2/2/draft-position-b.jpg" media="(prefers-color-scheme: dark)">
-  <img src="../../assets/img/2/2/draft-position-w.jpg" class="w320">
-</picture>
+{% dualImage "../../assets/img/2/2/draft-position" "d-block mx-auto w320" %}
 
-Next we use the *Draft to Sketch* tool
-<picture class="w32">
-  <source srcset="../../assets/img/2/2/btn-d2s-b.jpg" media="(prefers-color-scheme: dark)">
-  <img src="../../assets/img/2/2/btn-d2s-w.jpg" class="w32">
-</picture>
-to make the sketch.
+Next we use the *Draft to Sketch* tool {% dualImage "../../assets/img/2/2/btn-d2s" "w32" "w32" %} to make the sketch.
 
 Open the sketch, because we're not done yet.
 
@@ -166,66 +167,42 @@ Since we'll use this sketch to define a *pocket* (cut) in the plate file we need
 
 To fix this we will select all the unwanted and overlapping elements (*lines* and *arcs*) and toggle them to construction geometries. Then place new lines and arcs that define the combined shapes that your plate will need to host the switch options. (This is also a good time to round off any sharp edges.) Remember that lines cannot overlap, so if they do, it is better to mark the overlapping lines as construction geometries and redraw the combined line. Any line overlaps will result in *"line not closed"* errors later. You should at the end of this have a sketch that defines your switch cut outs.
 
-<picture class="d-block mx-auto w640">
-  <source srcset="../../assets/img/2/2/is2-b.jpg" media="(prefers-color-scheme: dark)">
-  <img src="../../assets/img/2/2/is2-w.jpg" class="w640">
-</picture>
+{% dualImage "../../assets/img/2/2/is2" "d-block mx-auto w640" %}
 
 #### Copy the sketch
 
 Select the sketch *object pick* list and copy the sketch to the clipboard. Then open the file with the parametric plate body, and paste the sketch there.
 
-### <i class="fas">3</i>. Switch cutouts
+### <i class="fas">3.</i> Switch cutouts
 
 Once we have the cutouts sketch we can progress with the plate design.
 
 First, attach the sketch to a surface. For this use the *Attachment support* setting, and select the top face of the plate. The sketch owner also needs to be the last object on the tree, so drag the new sketch onto the pad.
 
-<picture class="d-block mx-auto w320">
-  <source srcset="../../assets/img/2/2/sketch-owner-b.jpg" media="(prefers-color-scheme: dark)">
-  <img src="../../assets/img/2/2/sketch-owner-w.jpg" class="w640">
-</picture>
+{% dualImage "../../assets/img/2/2/sketch-owner" "d-block mx-auto w320" %}
 
-<picture class="d-block mx-auto w640">
-  <source srcset="../../assets/img/2/2/ss03-b.jpg" media="(prefers-color-scheme: dark)">
-  <img src="../../assets/img/2/2/ss03-w.jpg" class="w640">
-</picture>
+{% dualImage "../../assets/img/2/2/ss03" "d-block mx-auto w960" %}
 
 From there you can use the *pocket* tool to perform the switch cuts to the plate.
 
-<picture class="d-block mx-auto w640">
-  <source srcset="../../assets/img/2/2/ss04-b.jpg" media="(prefers-color-scheme: dark)">
-  <img src="../../assets/img/2/2/ss04-w.jpg" class="w640">
-</picture>
+{% dualImage "../../assets/img/2/2/ss04" "d-block mx-auto w960 i-container" "" "i-text-br" "Pocket<br><i>l</i> = <b>1.5mm</b>" %}
 
-### <i class="fas">4</i>. Tiding up
+### <i class="fas">4.</i> Finishing the plate
 
-**Additional geometries.** From here we can add additional geometries you may want for the design. For this example we'll add some standoff screw positions (at 2.4mm diameter for a M2 screw clearance), and a 0.75 mm *chamfer*.  We do this with another sketch, and apply a new *pocket* to that, them apply the chamfer.
+Create a new sketch for the standoff screws. Draw a circle 2.4 mm in diameter at each screw position to allow clearance for an M2 screw. Use the *pocket* tool to cut the holes.
 
-<picture class="d-block mx-auto w640">
-  <source srcset="../../assets/img/2/2/ss05-b.jpg" media="(prefers-color-scheme: dark)">
-  <img src="../../assets/img/2/2/ss05-w.jpg" class="w640">
-</picture>
+{% dualImage "../../assets/img/2/2/ss05" "d-block mx-auto w960" %}
 
-<picture class="d-block mx-auto w640">
-  <source srcset="../../assets/img/2/2/ss06-b.jpg" media="(prefers-color-scheme: dark)">
-  <img src="../../assets/img/2/2/ss06-w.jpg" class="w640">
-</picture>
+{% dualImage "../../assets/img/2/2/ss06" "d-block mx-auto w960 i-container" "" "i-text-br" "Pocket<br><i>l</i> = <b>1.5mm</b>" %}
 
-**Installation niceties.** You can also implement geometries that make installation easier or neater - for example here we can create counter-sunk drilling for the screws used in the standoffs (because raised screws may interfere with the switches).
+If the screw heads protrude above the plate, they may interfere with the switches. To countersink the screws, apply a 0.75 mm *chamfer* to the top edge of each hole.
 
-<picture class="d-block mx-auto w640">
-  <source srcset="../../assets/img/2/2/ss07-b.jpg" media="(prefers-color-scheme: dark)">
-  <img src="../../assets/img/2/2/ss07-w.jpg" class="w640">
-</picture>
+{% dualImage "../../assets/img/2/2/ss07" "d-block mx-auto w960 i-container" "" "i-text-br" "Chamfer<br><i>l</i> = <b>0.75mm</b>" %}
 
-**A touch of professionalism.** You should also consider geometries that add a touch of class - including rounding hard corners, adding branding and signature (logos, product names, etc.) geometries.
+You can also use the *fillet* tool to round sharp corners. To personalize the plate, add a logo, a product name, or a signature.
 
-<picture class="d-block mx-auto w640">
-  <source srcset="../../assets/img/2/2/ss08-b.jpg" media="(prefers-color-scheme: dark)">
-  <img src="../../assets/img/2/2/ss08-w.jpg" class="w640">
-</picture>
+{% dualImage "../../assets/img/2/2/ss08" "d-block mx-auto w960 i-container" "" "i-text-br" "Fillet<br><i>r</i> = <b>1mm</b>" %}
 
-On completion of these operations you will have a finished plate and can export it to a format that the plate cutter requires.
+Export the finished plate in the file format that the plate cutter requires.
 
 <i class="asterism fas">*</i>
