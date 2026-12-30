@@ -22,7 +22,7 @@ This is not a FreeCAD course or tutorial. Good ones already exist, and a repeat 
 
 | | | |
 |:---:|:---:|:---:|
-| ![](../assets/img/2/1/end-view-1.png){: .darken .shadow} | ![](../assets/img/2/1/end-view-2.png){: .darken .shadow} | ![](../assets/img/2/1/end-view-3.png){: .darken .shadow} |
+| ![](../assets/img/3/1/end-view-1.png){: .darken .shadow} | ![](../assets/img/3/1/end-view-2.png){: .darken .shadow} | ![](../assets/img/3/1/end-view-3.png){: .darken .shadow} |
 
 ### Which material?
 
@@ -65,7 +65,7 @@ Keep the example files open as you read. If you get stuck, open the same sketch 
 
 ### Plate, PCB and Case
 
-![](../assets/img/2/1/key-case-dims.svg){: .centered .w50}
+![](../assets/img/3/1/key-case-dims.svg){: .centered .w50}
 
 The drawing shows a slice through the case, with one switch in place. Five heights set the size of the space inside. The table gives them for two example designs. *Flex* is how far the plate and the PCB move down when you press a key.
 

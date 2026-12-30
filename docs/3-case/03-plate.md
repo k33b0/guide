@@ -49,7 +49,7 @@ You measure this box in key units. One unit (1u) is 19.05 mm (0.75 in), the dist
 - **Width:** 4 × 19.05 mm = 76.2 mm (3.0 in)
 - **Height:** 6.25 × 19.05 mm = 119.0625 mm (4.6875 in). FreeCAD rounds this to three decimal places and shows 119.062 mm (4.688 in).
 
-{% dualImage "../../assets/img/2/2/ss01" "d-block mx-auto w960" %}
+{% dualImage "../../assets/img/3/3/ss01" "d-block mx-auto w960" %}
 
 Next, draw the tabs that hold the gaskets, because this design uses a gasket mount. Also leave space for the UDB module, which sits at the back of the case, in the center.
 
@@ -64,7 +64,7 @@ Next, draw the tabs that hold the gaskets, because this design uses a gasket mou
 
 Once the base shape is defined we can create the body using the Pad function. For the plate we'll create a pad with the length of -1.5 mm (extruding downwards).
 
-{% dualImage "../../assets/img/2/2/ss02" "d-block mx-auto w960 i-container" "" "i-text-br" "Pad<br><i>l</i> = <b>-1.5mm</b>" %}
+{% dualImage "../../assets/img/3/3/ss02" "d-block mx-auto w960 i-container" "" "i-text-br" "Pad<br><i>l</i> = <b>-1.5mm</b>" %}
 
 ### <i class="fas">2.</i> Layout import
 
@@ -97,7 +97,7 @@ Our keypad has some layout options. The *addition*, *enter* and *insert* keys ca
 !!! Tip "Start with an exploded layout"
     In the final layout, overlapping keys hide each other, so you cannot see every key. First, place all the keys apart from each other (an exploded layout). When all the keys are in, move them to their correct positions.
     
-    ![](../assets/img/2/2/kle-example.png){: .darken}
+    ![](../assets/img/3/3/kle-example.png){: .darken}
 
     <!--
     ```json5
@@ -132,7 +132,7 @@ Paste the raw data into the plate generator. Some keys need their stabilizer rot
 
 Then generate the DXF file. You can also download the [DXF file for this example](../download/plate-gen-ai03.dxf).
 
-![](../assets/img/2/2/kle-example.svg){: .d-block .mx-auto}
+![](../assets/img/3/3/kle-example.svg){: .d-block .mx-auto}
 
 ##### Import DXF
 
@@ -140,19 +140,19 @@ Next, import the DXF file into FreeCAD. Use a new, separate document for the imp
 
 The DXF Import dialog opens and asks how to import the file (*Import as*). In this example, we select "Fused Part shapes (fastest)", because we need only the dimensions of the cutouts.
 
-{% dualImage "../../assets/img/2/2/is01" "d-block mx-auto w640" %}
+{% dualImage "../../assets/img/3/3/is01" "d-block mx-auto w640" %}
 
 The import has two problems. First, the import is a "draft layer", but we need a *sketch*. Second, the import puts the top-left corner of the plate drawing at the origin, but we need the center of the plate at the origin.
 
 Fix the position first. Move the layer so that the center of the plate is at the origin. To find the center, measure the width and the height of the plate with the measure tool. 
-{% dualImage "../../assets/img/2/2/btn-mes" "w32" "w32" %}
+{% dualImage "../../assets/img/3/3/btn-mes" "w32" "w32" %}
 In this example, the width is 76.200 mm (3.0 in) and the height is 119.062 mm (4.688 in).
 
 We then use these measurements to change the position of the draft by halving the dimensions.
 
-{% dualImage "../../assets/img/2/2/draft-position" "d-block mx-auto w320" %}
+{% dualImage "../../assets/img/3/3/draft-position" "d-block mx-auto w320" %}
 
-Next we use the *Draft to Sketch* tool {% dualImage "../../assets/img/2/2/btn-d2s" "w32" "w32" %} to make the sketch.
+Next we use the *Draft to Sketch* tool {% dualImage "../../assets/img/3/3/btn-d2s" "w32" "w32" %} to make the sketch.
 
 Open the sketch, because we're not done yet.
 
@@ -160,11 +160,11 @@ The *draft to sketch* process converts the drawing to elements that are constrai
 
 Since we'll use this sketch to define a *pocket* (cut) in the plate file we need to make sure there are no overlapping elements in the sketch (this is especially present when you've defined overlapping switch position options). We also don't need the outline frame, since we already have the shape of the plate.
 
-{% dualImage "../../assets/img/2/2/is02" "d-block mx-auto w640" %}
+{% dualImage "../../assets/img/3/3/is02" "d-block mx-auto w640" %}
 
 To fix this we will select all the unwanted and overlapping elements (*lines* and *arcs*) and toggle them to construction geometries. Then place new lines and arcs that define the combined shapes that your plate will need to host the switch options. (This is also a good time to round off any sharp edges.) Remember that lines cannot overlap, so if they do, it is better to mark the overlapping lines as construction geometries and redraw the combined line. Any line overlaps will result in *"line not closed"* errors later. You should at the end of this have a sketch that defines your switch cut outs.
 
-{% dualImage "../../assets/img/2/2/is03" "d-block mx-auto w640" %}
+{% dualImage "../../assets/img/3/3/is03" "d-block mx-auto w640" %}
 
 ##### Copy the sketch
 
@@ -176,29 +176,29 @@ Once we have the cutouts sketch we can progress with the plate design.
 
 First, attach the sketch to a surface. For this use the *Attachment support* setting, and select the top face of the plate. The sketch owner also needs to be the last object on the tree, so drag the new sketch onto the pad.
 
-{% dualImage "../../assets/img/2/2/sketch-owner" "d-block mx-auto w320" %}
+{% dualImage "../../assets/img/3/3/sketch-owner" "d-block mx-auto w320" %}
 
-{% dualImage "../../assets/img/2/2/ss03" "d-block mx-auto w960" %}
+{% dualImage "../../assets/img/3/3/ss03" "d-block mx-auto w960" %}
 
 From there you can use the *pocket* tool to perform the switch cuts to the plate.
 
-{% dualImage "../../assets/img/2/2/ss04" "d-block mx-auto w960 i-container" "" "i-text-br" "Pocket<br><i>l</i> = <b>1.5mm</b>" %}
+{% dualImage "../../assets/img/3/3/ss04" "d-block mx-auto w960 i-container" "" "i-text-br" "Pocket<br><i>l</i> = <b>1.5mm</b>" %}
 
 ### <i class="fas">4.</i> Finishing the plate
 
 Create a new sketch for the standoff screws. Draw a circle 2.4 mm in diameter at each screw position to allow clearance for an M2 screw. Use the *pocket* tool to cut the holes.
 
-{% dualImage "../../assets/img/2/2/ss05" "d-block mx-auto w960" %}
+{% dualImage "../../assets/img/3/3/ss05" "d-block mx-auto w960" %}
 
-{% dualImage "../../assets/img/2/2/ss06" "d-block mx-auto w960 i-container" "" "i-text-br" "Pocket<br><i>l</i> = <b>1.5mm</b>" %}
+{% dualImage "../../assets/img/3/3/ss06" "d-block mx-auto w960 i-container" "" "i-text-br" "Pocket<br><i>l</i> = <b>1.5mm</b>" %}
 
 If the screw heads protrude above the plate, they may interfere with the switches. To countersink the screws, apply a 0.75 mm *chamfer* to the top edge of each hole.
 
-{% dualImage "../../assets/img/2/2/ss07" "d-block mx-auto w960 i-container" "" "i-text-br" "Chamfer<br><i>l</i> = <b>0.75mm</b>" %}
+{% dualImage "../../assets/img/3/3/ss07" "d-block mx-auto w960 i-container" "" "i-text-br" "Chamfer<br><i>l</i> = <b>0.75mm</b>" %}
 
 You can also use the *fillet* tool to round sharp corners. To personalize the plate, add a logo, a product name, or a signature.
 
-{% dualImage "../../assets/img/2/2/ss08" "d-block mx-auto w960 i-container" "" "i-text-br" "Fillet<br><i>r</i> = <b>1mm</b>" %}
+{% dualImage "../../assets/img/3/3/ss08" "d-block mx-auto w960 i-container" "" "i-text-br" "Fillet<br><i>r</i> = <b>1mm</b>" %}
 
 Export the finished plate in the file format that the plate cutter requires.
 
