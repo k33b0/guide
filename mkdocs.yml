@@ -67,9 +67,9 @@ hooks:
 extra:
   sections:
     0-intro: Start here
-    1-pcb: PCB
-    2-case: Case
-    3-firmware: Firmware
+    1-firmware: Firmware
+    2-pcb: PCB
+    3-case: Case
 
   css:
     bootstrap:
