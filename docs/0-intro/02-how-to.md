@@ -1,5 +1,6 @@
 ---
 title: How to
+author: silvinor
 ---
 
 # How to use this guide
@@ -19,35 +20,10 @@ There is no required order. Most people don't start from nothing: they have a ke
   <dd>Read <a href="../welcome/">Welcome</a>, then the <a href="../../pcb/get-started/">PCB</a>, the <a href="../../case/get-started/">case</a> and the <a href="../../firmware/get-started/">firmware</a>, applying each step to your own layout as you go.</dd>
 </dl>
 
-If you're designing both the case and the PCB, neither can go first: the case needs to know how big the PCB is, and the PCB needs to know where the case puts its screws. So both start from one shared page, **Shared dimensions**. It holds the switch grid, the board outline, the mounting points, the USB-C position and the keep-out areas. The example's files are in the checkpoints if you need a reference for the part you aren't making.
+---
 
-Each part opens with a **"What you need from the other parts"** box, so you know which files to download before you start.
+If you're designing both the case and the PCB, neither can go first: the case needs to know how big the PCB is, and the PCB needs to know where the case puts its screws. So both start from one shared plan, a plan on **Shared dimensions**, layout and mounting methodologies. It holds the switch grid, the board outline, the mounting points, the USB-C position and the keep-out areas, amongst other considerations. 
 
-## Checkpoints
+For this guide we will build a numerical pad (numpad) and it's shared decisions are tabled in ["This build"](09-this-build.md).
 
-Most chapters end with a checkpoint: a link to the example's design files exactly as that chapter left them. Use them to compare with your own design, or to see how a step turned out on the numpad. That's not cheating, it's version control.
-
-!!! Success "Checkpoint"
-    This is what a checkpoint looks like.
-
-!!! Note "Placeholder links"
-    While the guide is being written, links to pending files look like `[[TODO: short description]]`.
-
-## Boxes you'll see
-
-The guide uses the same box types the same way everywhere:
-
-!!! Tip
-    A shortcut or a better way to do something.
-
-!!! Info
-    Background: why something works the way it does.
-
-!!! Warning
-    Getting this wrong costs you time or money, such as a board re-spin or a re-machined case.
-
-!!! Danger
-    Getting this wrong can damage parts, your computer's USB port, or you.
-
-??? Note "Going deeper (click to open)"
-    A collapsed box holds optional detail. Open it if you're curious, skip it if you're not.
+<i class="asterism fas">*</i>

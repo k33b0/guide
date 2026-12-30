@@ -1,5 +1,6 @@
 ---
 title: Layout
+author: silvinor
 style: >-
   .highlight .err {
     border: none !important;
@@ -337,3 +338,25 @@ The physical layout also changes by region. Each standard changes the shape or t
     [{w:1.25},"Ctrl",{w:1.25},"Win",{w:1.25},"Alt","한자",{w:4.25},"","한/영",{w:1.25},"Alt",{w:1.25},"Win",{w:1.25},"Menu",{w:1.25},"Ctrl"]
     ```
 
+## Ortholinear layouts
+
+An ortholinear board puts the keys in a straight grid. The rows line up with each other, with no sideways offset (row stagger). Most keys are the same size. Examples include:
+
+- Planck: a 40% board from OLKB with 47 or 48 keys in a 4 by 12 grid.
+- Preonic: a Planck with an added number row, in a 5 by 12 grid.
+- *... and many more.*
+
+This guide considers these layouts to be **out of scope**{: .text-danger}.
+
+## Ergonomic and split layouts
+
+Ergonomic layouts move the keys to reduce strain on the hands and wrists. A split board divides the keys into two halves, so you can put each half in line with one shoulder. Many of these boards also put the keys in straight vertical columns (columnar stagger) for "less effort" finger movement. Most add a group of keys under each thumb (a thumb cluster) making that digit more efficient. Examples include:
+
+- ErgoDox EZ: a split board with columnar stagger and thumb clusters.
+- Atreus: a small one-piece board with two angled halves of columnar keys.
+- Kinesis Advantage: a one-piece board with concave key wells and thumb clusters.
+- *... and many more.*
+
+This guide considers these layouts to be **out of scope**{: .text-danger}.
+
+<i class="asterism fas">*</i>

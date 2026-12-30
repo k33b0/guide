@@ -1,0 +1,118 @@
+<svg viewBox="-1 -1 442 222" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" stroke-width="1">
+<style>
+  svg { stroke: #678; }
+  @media (prefers-color-scheme: light) {
+    svg { stroke: #000; }
+  }
+  @media (prefers-color-scheme: dark) {
+    svg { stroke: #FFF; }
+  }
+  .t { fill: #4169e1; stroke: #4169e1; }
+  .b { fill: #b5a642; stroke: #b5a642; }
+  .p { fill: #d6d6d6; stroke: #d6d6d6; }
+  .e { fill: #00770b; stroke: #00770b; }
+  .w { fill: #333333; stroke: #7b6f64; }
+  .z { fill: #704241; stroke: #b7410e; }
+  text {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    fill: #000;
+    stroke: #fffd;
+    stroke-width: 6; 
+    paint-order: stroke fill;
+  }
+  text.bold { font-weight: 900; }
+  text.red { fill: #f00; }
+  text.fade { opacity: 0.8; }
+  line.inr, line.out { stroke-linecap: round; }
+  line.inr { stroke-width: 3; stroke: red; }
+  line.out { stroke-width: 9; stroke: transparent; }
+  @media (prefers-color-scheme: dark) {
+    line.out { stroke: #fffd; }
+    line.out.fade { opacity: 0.8; }
+  }
+</style>
+<defs>
+  <pattern id="sf" patternUnits="userSpaceOnUse" width="160" height="174">
+    <use xlink:href="#z" width="160" height="174" />
+  </pattern>
+  <pattern id="sw" class="z" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)" stroke-width="0">
+    <rect width="8" height="8" />
+    <line x1="0" y1="4" x2="8" y2="4" stroke-width="1.5" />
+  </pattern>
+  <path id="y" d="M23.15,39.3 C24.35,35.71 28.17,34.19 32.07,34.19 L60.6,34.19 L60.6,2.7 L62.84,0 L96.49,0 L98.73,2.7 L98.73,7.24 L96.49,7.24 L96.49,9.4 L98.73,9.4 L98.73,15.86 L96.49,15.86 L96.49,18.45 L98.73,18.45 L98.73,34.19 L114.9,34.19 L148.73,81.73 L154.35,81.73 L154.35,83.4 L160,83.4 L160,89.74 L151.25,89.74 L147.29,105.51 L151.25,110.08 L145.01,118.99 L145.01,124.35 L144.01,124.35 L144.01,134.72 L143.05,134.72 C140.6,137.99 138.5,139.63 136.76,139.63 C135.02,139.63 133.07,137.99 130.93,134.72 L97.16,134.72 L96.49,155.65 L90.67,165.11 L68.76,165.11 L62.11,155.65 L62.11,137.72 L57.66,137.72 L57.66,174 L52.95,174 L52.95,137.72 L32.79,137.72 L32.79,172.9 L31.24,172.9 L31.24,163 L29.43,163 L29.43,137.72 C26.92,138.99 24.57,139.63 22.38,139.63 C20.2,139.63 17.86,138.99 15.38,137.72 L15.38,131.57 L14.25,131.57 L14.25,119.52 L7.52,110.59 L11.67,105.05 L7.52,89.74 L0,89.74 L0,83.4 L5.34,83.4 L5.34,81.73 L9.9,81.73 L23.15,39.3 Z" />
+  <g id="s">
+    <use href="#y" fill="url(#sw)" />
+  </g>
+  <pattern id="tf" class="t" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)" stroke-width="0">
+    <line x1="0" y1="4" x2="8" y2="4" stroke-width="1.5" />
+  </pattern>
+  <pattern id="bf" class="b" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)" stroke-width="0">
+    <line x1="4" y1="8" x2="4" y2="0" stroke-width="1.5" />
+  </pattern>
+  <pattern id="pf" class="p" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-60)" stroke-width="0">
+    <line x1="0" y1="4" x2="8" y2="4" stroke-width="1.5" />
+  </pattern>
+  <pattern id="ef" class="e" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(60)" stroke-width="0">
+    <line x1="0" y1="4" x2="8" y2="4" stroke-width="1.5" />
+  </pattern>
+  <pattern id="wf" class="w" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)" stroke-width="0">
+    <rect width="8" height="8" />
+    <line x1="0" y1="4" x2="8" y2="4" stroke-width="1.5" />
+  </pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <polygon points="0,0 10,5 0,10" style="fill: context-fill; stroke: context-stroke; stroke-width: 2;" />
+  </marker>    
+</defs>
+<g id="pcb">
+  <path d="M105,150 380,150 380,166 105,166 Z" fill="url(#ef)" />
+</g>
+<g id="swt">
+  <use href="#s" x="165" y="10" />
+</g>
+<g id="top">
+  <path d="M0,25 100,25 100,130 0,130 Z" fill="url(#tf)" />
+</g>
+<g id="btm">
+  <path d="M0,130 100,130 100,200 380,200 380,220 40,220 40,205 10,205 10,220 0,220 Z" fill="url(#bf)" />
+</g>
+<g id="plt">
+  <path d="M105,100 171,100 171,115 105,115 Z" fill="url(#pf)" />
+  <path d="M316,100 380,100 380,115 316,115 Z" fill="url(#pf)" />
+</g>
+<g id="scr">
+  <path id="w1" d="M13,205 20,205 20,80 25,77 30,80 30,205 37,205 37,215 13,215 Z" fill="url(#wf)" />
+</g>
+<g id="txt">
+  <text class="bold" x="70" y="45">Top</text>
+  <text class="bold fade" x="140" y="212">Bottom</text>
+  <text class="bold fade" x="140" y="109">Plate</text>
+  <text class="bold fade" x="140" y="160">PCB</text>
+</g>
+<g id="dims">
+  <g stroke-dasharray="4 4" opacity="0.8">
+    <line x1="105" x2="440" y1="25" y2="25" />
+    <line x1="385" x2="440" y1="100" y2="100" />
+    <line x1="385" x2="440" y1="115" y2="115" />
+    <line x1="385" x2="440" y1="150" y2="150" />
+    <line x1="385" x2="440" y1="166" y2="166" />
+    <line x1="385" x2="440" y1="200" y2="200" />
+  </g>
+  <g marker-end="url(#arrow)" marker-start="url(#arrow)">
+    <line x1="395" x2="395" y1="25" y2="100"  />
+    <line x1="405" x2="405" y1="100" y2="115"  />
+    <line x1="395" x2="395" y1="115" y2="150"  />
+    <line x1="405" x2="405" y1="150" y2="166"  />
+    <line x1="395" x2="395" y1="166" y2="200"  />
+  </g>
+  <g text-anchor="">
+    <text class="bold" x="415" y="63">A</text>
+    <text class="bold" x="425" y="109">B</text>
+    <text class="bold" x="415" y="133">C</text>
+    <text class="bold" x="425" y="159">D</text>
+    <text class="bold" x="415" y="185">E</text>
+  </g>
+</g>
+</svg>

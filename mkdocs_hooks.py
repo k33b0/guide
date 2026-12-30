@@ -10,6 +10,26 @@
 import os
 import re
 import shutil
+from html import escape
+
+
+def dual_image(filename, class1, class2, class3, text):
+    filename = escape(filename)
+    extra = f'  <span class="{escape(class3)}">{text}</span>\n' if text else ""
+    return f'''<picture class="{escape(class1)}">
+  <source srcset="{filename}-b.jpg" media="(prefers-color-scheme: dark)">
+  <img src="{filename}-w.jpg" class="{escape(class2)}">
+{extra}</picture>'''
+
+
+def on_page_markdown(markdown, page, config, files):
+    # {% dualImage "../../assets/img/2/2/ss04" "d-block mx-auto" "w640" "caption" "xyz" %}
+    optional_arg = r'(?:[ \t]+"([^"\n]*)")?'
+    return re.sub(
+        r'{%[ \t]*dualImage[ \t]+"([^"\n]+)"' + optional_arg * 4 + r'[ \t]*%}',
+        lambda match: dual_image(*match.groups(default="")),
+        markdown,
+    )
 
 
 def on_post_build(config):

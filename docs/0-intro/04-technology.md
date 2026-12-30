@@ -1,5 +1,6 @@
 ---
 title: Technology
+author: silvinor
 style: >-
   #main-content ul { margin-bottom: 1rem !important; }
   #main-content ul ul ul { margin-bottom: 0 !important; }
@@ -51,7 +52,7 @@ To be fair, discussions about wireless transmission and topics like signal propa
 
 ## Switches
 
-### <i class="fas">1</i>. Standard ("MX") size
+### <i class="fas">1.</i> Standard ("MX") size
 
 ![](../assets/img/0/4/sw-mx.png){: .icon .float-start .me-1} Standard "MX" switches use the same form factor as the Cherry MX switch. Cherry released the MX switch in the 1980s. After the patents expired, other manufacturers started to make compatible switches. Today, MX is the most common switch form factor in custom keyboards.
 
@@ -59,7 +60,7 @@ MX is a standard. All MX switches fit a 14 mm square plate cutout and use the sa
 
 MX switches come in two pin types. A 3-pin switch (also called plate-mount) has a center post and two metal pins. A 5-pin switch (also called PCB-mount) adds two plastic pegs that hold the switch straight without a plate. If your PCB has holes for the pegs, it accepts both types.
 
-### <i class="fas">2</i>. Low-profile
+### <i class="fas">2.</i> Low-profile
 
 ![](../assets/img/0/4/sw-lp.png){: .icon .float-start .me-1} **Low-profile switches are a category of switches rather than a single mechanical standard**. Unlike conventional MX-style switches, low-profile switches come in several distinct form factors, with different PCB footprints, mounting arrangements, stem geometries and keycap compatibility.
 
@@ -77,7 +78,15 @@ In comparison with standard "MX" sized switches, low-profile switches require co
 | Cherry       | MX Low Profile 2.0 | `MX LP 2.0` | MX cross    |
 | Cherry       | ML                 | `ML1A`      | Proprietary |
 
-### <i class="fas">3</i>. Other form-factors
+### <i class="fas">3.</i> Electro Magnetic Hall Effect (HE) / TMR
+
+`[[TODO: Cover HE/TMR Switches]]`
+
+### <i class="fas">4.</i> Electro Capacitive (EC)
+
+`[[TODO: Cover EC Switches]]`
+
+### <i class="fas">5.</i> Other form-factors
 
 **Medium-profile (MP) switches**
 
@@ -111,9 +120,15 @@ Some switch technologies are hard for a custom maker to build with. These includ
 
 This guide considers these switch technologies to be **out of scope**{: .text-danger}.
 
+**Vintage switch technologies**
+
+There is a subgroup of keyboard-making enthusiasts who develop new keyboards around vintage keyboard technologies. This is an interesting segment of custom keyboard building, driven not by the intention of manufacturing in volume, but rather by the pursuit of personal, one-off projects. It is built on the premise of salvaging retro "donor" keyboards for their switches, keycaps and stabilisers, and then designing new PCBs and cases around those components. Switch technologies encountered in this space include Alps SKCL/SKCM (Complicated Alps), Alps SKCC (Tall Alps), Omron B3G and B3G-S, Hi-Tek Series 725 (Space Invaders), SMK (Monterey), Futaba MA, Mitsumi mechanical switches and early Cherry M-series switches.
+
+This guide considers these switch technologies to be **out of scope**{: .text-danger}.
+
 ## Mounting options
 
-### <i class="fas">1</i>. Integrated plate {#integrated-plate}
+### <i class="fas">1.</i> Integrated plate {#integrated-plate}
 
 <img src="../../assets/img/0/4/mount-integrated.svg" alt="Integrated plate cross-section" class="mount-image zoomable" />
 
@@ -121,7 +136,7 @@ The top frame includes the cutouts for the switches. It is one part, milled from
 
 This design removes a part, so it is easier and cheaper to machine, and it gives the board a clean look. But the solution is rigid, so the typing feel is stiff. If the top frame is the only part that holds the assembly, the board also tends to be louder than buffered solutions.
 
-### <i class="fas">2</i>. Tray mount {#tray-mount}
+### <i class="fas">2.</i> Tray mount {#tray-mount}
 
 <img src="../../assets/img/0/4/mount-tray.svg" alt="Tray mount cross-section" class="mount-image zoomable" />
 
@@ -129,7 +144,7 @@ The PCB screws directly into threaded posts in the bottom of the case. The plate
 
 Many 60% cases use the same post positions *(following the venerable GH60 design)*, so one tray-mount case fits many PCBs. The case is also cheap *(because it is a single part)* and easy to machine. The disadvantage is a stiff typing feel, because the PCB screws directly into the case.
 
-### <i class="fas">3</i>. Sandwich mount {#sandwich-mount}
+### <i class="fas">3.</i> Sandwich mount {#sandwich-mount}
 
 <img src="../../assets/img/0/4/mount-sandwich.svg" alt="Sandwich mount cross-section" class="mount-image zoomable" />
 
@@ -137,7 +152,7 @@ The bottom case, the plate and the top frame stack on top of each other. Screws 
 
 A sandwich case is cheap and easy to design, and it suits laser-cut acrylic or 3D-printed layers. The case holds the plate around its full edge, so the sound and feel are consistent. The disadvantage is a stiff typing feel.
 
-### <i class="fas">4</i>. Top mount {#top-mount}
+### <i class="fas">4.</i> Top mount {#top-mount}
 
 <img src="../../assets/img/0/4/mount-top.svg" alt="Top mount cross-section" class="mount-image zoomable" />
 
@@ -145,7 +160,7 @@ Screws attach the plate to the underside of the top frame. The top frame then at
 
 Top mount gives a consistent sound and feel, and it allows many design variations. It works with both hard and soft plate materials. You will need a custom plate with mounting tabs that match your case.
 
-### <i class="fas">5</i>. Bottom mount {#bottom-mount}
+### <i class="fas">5.</i> Bottom mount {#bottom-mount}
 
 <img src="../../assets/img/0/4/mount-bottom.svg" alt="Bottom mount cross-section" class="mount-image zoomable" />
 
@@ -153,7 +168,7 @@ Screws attach the plate to the bottom case. Unlike a sandwich mount, the top fra
 
 Bottom mount gives a more consistent sound and feel than top mount. Like top mount, it needs a custom plate that matches your case.
 
-### <i class="fas">6</i>. Buffer-style (isolation) mount
+### <i class="fas">6.</i> Buffer-style (isolation) mount
 
 In a buffer-style mount, the plate *(or the PCB)* does not touch the case directly. A soft material sits between them and absorbs vibration.
 
@@ -195,9 +210,9 @@ These are especially useful as adding or remove tadpoles can change the feel of 
 Small T-shaped tabs stick out from the edge of the plate, like the tabs on a file folder. A medium-sized rubber O-ring is fitted over each tab. This assembly sits between the top frame and the bottom case, and the O-ring forms the buffer above and below each tab.
 
 !!! Info
-    Do not confuse this mount with the gummy O-ring mount below.
+    Do not confuse this mount with the gummy O-ring mount below. These are a set of short o-rings that wrap around tabs on the plate.
 
-O-rings are cheap standard parts, and they are easy to replace. But the plate needs custom tabs, and the case needs slots that fit the tabs and their O-rings.
+O-rings are cheap standard parts, and they are easy to replace.
 
 #### Other types
 
@@ -215,7 +230,7 @@ Not every isolation mount uses a soft material. Some mounts use a spring, a magn
 
 Most of these solutions are rare and expensive, so this guide only lists them here and does not give them their own sections.
 
-### <i class="fas">7</i>. Gummy O-ring mount {#gummy-o-ring-mount}
+### <i class="fas">7.</i> Gummy O-ring mount {#gummy-o-ring-mount}
 
 <img src="../../assets/img/0/4/mount-gummy.svg" alt="Gummy O-ring mount cross-section" class="mount-image zoomable" />
 
@@ -272,3 +287,5 @@ Spread the mounting points evenly across the plate, so that each point carries a
 Keys near a mounting point feel stiffer than the other keys. Since the space bar is pressed more often than almost any other key, you'd want to consider not placing mounting points directly near the space bar switch. Rigid space bars tend to feel unnecessarily hard, and loud.
 
 When possible, move the mounting points away from the space bar switch. If balance needs a point near the bottom center of the plate, move it to one side. If you can, put it between the space bar and the modifier keys next to it.
+
+<i class="asterism fas">*</i>

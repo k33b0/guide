@@ -1,5 +1,6 @@
 ---
 title: This build
+author: silvinor
 style: >-
   .highlight .err {
     border: none !important;
@@ -33,5 +34,22 @@ As optionals we will account for 1U keys instead of the 3 &times; 2U keys on a k
     ["1\nEnd","2\n<i class='fa fa-arrow-down'></i>","3\nPgDn",{h:2},"Enter"],
     [{w:2,_rs:180},"0\nIns",".\nDel"]
     ```
+
+## The design decisions / feature list
+
+In putting together a viable and buildable keyboard we had to make some decisions that where constrained by this guides premise - an introduction the the *basic* concepts of keyboard design.  As such, we will be limited to a feature light list:
+
+- Numerical Pad (standard 17-key numpad), with F-row (4 additional keys)
+- RP2040 MCU *[wired only]*
+- USB-C via a UDB C3 daughter board
+- Full CNC Aluminium, 2-part case
+    - with hidden mounting screws
+- 7&deg; typing angle
+- QMK firmware
+- Via support (with external json file)
+
+Other topics will be discussed in the content - the above list pertains to the viable outcome of following the guide. Your case will be different, and it's assumed you can distinguish where your requirements will be different from the ones followed here.
+
+<i class="asterism fas">*</i>
 
 [^1]: That is an opinion of the authors of this guide.
