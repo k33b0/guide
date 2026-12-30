@@ -65,9 +65,6 @@
 
     &.active {
       color: var(--#{$prefix}success-text-emphasis);
-      background-color: var(--#{$prefix}success-bg-subtle);
-      padding-left: 0.25rem !important;
-      border-radius: 0 var(--#{$prefix}border-radius) var(--#{$prefix}border-radius) 0;
       font-weight: 600;
     }
 
