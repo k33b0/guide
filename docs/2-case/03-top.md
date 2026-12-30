@@ -1,5 +1,6 @@
 ---
 title: Top
+author: silvinor
 style: >-
   .w960 { width: 960px; max-width: 100%; }
   .w960 img { border-radius: 16px; }
@@ -16,6 +17,7 @@ style: >-
     bottom: 2rem;
     right: 4rem;
   }
+  h3 i.fas { font-size: 66.6%; transform: translateY(-0.166rem); }
 ---
 
 # Case Top

@@ -166,10 +166,12 @@ img {
     background-color: var(--#{$prefix}secondary-bg);
   }
 
-  // .title {
-  //   h1, h2, h3, h4, h5, h6 {
-  //   }
-  // }
+  h1 { color: var(--#{$prefix}primary); }
+  h2 { color: RGBA(var(--#{$prefix}primary-rgb), 0.875); }
+  h3 { color: RGBA(var(--#{$prefix}primary-rgb), 0.75); }
+  h4 { color: var(--#{$prefix}secondary); }
+  h5 { color: RGBA(var(--#{$prefix}secondary-rgb), 0.875); }
+  h6 { color: RGBA(var(--#{$prefix}secondary-rgb), 0.75); }
 }
 
 

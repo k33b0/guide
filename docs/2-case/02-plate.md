@@ -1,5 +1,6 @@
 ---
 title: Plate
+author: silvinor
 style: >-
   .w960, .w640, .w320 { max-width: 100%; }
   .w960 img, .w640 img, .w320 img { border-radius: 16px; }
@@ -18,20 +19,12 @@ style: >-
   .i-container span {
     line-height: 1.1rem;
   }
-  /* .i-container img {
-    display: block;
-  } */
   .i-text-br {
     position: absolute;
     bottom: 2rem;
     right: 4rem;
   }
-  /* .i-text-c {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-  } */
+  h3 i.fas { font-size: 66.6%; transform: translateY(-0.166rem); }
 ---
 
 # Plate
@@ -45,7 +38,7 @@ The plate is also the cheapest part to test. It is flat, so you can 3D print or 
 
 These are the steps that we used to make the example in this guide:
 
-## <i class="fas">1.</i> Plate shape
+### <i class="fas">1.</i> Plate shape
 
 We start with a new Parametric Body file, and then create a new sketch in the XY plane.
 
@@ -73,7 +66,7 @@ Once the base shape is defined we can create the body using the Pad function. Fo
 
 {% dualImage "../../assets/img/2/2/ss02" "d-block mx-auto w960 i-container" "" "i-text-br" "Pad<br><i>l</i> = <b>-1.5mm</b>" %}
 
-## <i class="fas">2.</i> Layout import
+### <i class="fas">2.</i> Layout import
 
 The plate has no switch cutouts yet. This is intentional. You can build the plate shape and the cutouts in a single sketch. Sometimes that makes sense, for example with a plate file from a vendor.
 
@@ -89,13 +82,13 @@ With the base shape done, you can add the switch cutouts. There are three ways t
 
 In this guide, we use the DXF import method.
 
-### <i>2.2.</i> DXF Import
+#### <i>2.2.</i> DXF Import
 
 A DXF (Drawing Exchange Format) file is a 2D vector drawing. Autodesk created the format for AutoCAD in 1982 and publishes its specification, so most CAD apps can import it, FreeCAD included.
 
 To get the DXF file, we use ai03's plate generator, at [kbplate.ai03.com](https://kbplate.ai03.com/) or at a [mirror](https://c1k.it/yakb) site. The plate generator needs the raw data of a KLE layout. KLE (Keyboard Layout Editor) is a web app for drawing keyboard layouts. It is at [keyboard-layout-editor.com](https://keyboard-layout-editor.com).
 
-#### KLE output
+##### KLE output
 
 Start in KLE, and lay out the keys as they will sit on the board.
 
@@ -133,7 +126,7 @@ Copy the <tt>json5</tt> content from the "<i class="fa fa-code"></i> Raw data" t
 [{w:2,_rs:180},"",{x:-2},"","","",""]
 ```
 
-#### Plate Generator output
+##### Plate Generator output
 
 Paste the raw data into the plate generator. Some keys need their stabilizer rotated by 180 degrees. Examples are the space bar and any key with its stabilizer wire next to the board edge. In our keypad, this is the 2U *insert* key. To rotate a stabilizer, add `_rs:180` to the options of that key.
 
@@ -141,13 +134,13 @@ Then generate the DXF file. You can also download the [DXF file for this example
 
 ![](../assets/img/2/2/kle-example.svg){: .d-block .mx-auto}
 
-#### Import DXF
+##### Import DXF
 
 Next, import the DXF file into FreeCAD. Use a new, separate document for the import ("File" -> "New Document"). In the new document, select "File" -> "Import..." and select the DXF file from the plate generator.
 
 The DXF Import dialog opens and asks how to import the file (*Import as*). In this example, we select "Fused Part shapes (fastest)", because we need only the dimensions of the cutouts.
 
-{% dualImage "../../assets/img/2/2/is1" "d-block mx-auto w640" %}
+{% dualImage "../../assets/img/2/2/is01" "d-block mx-auto w640" %}
 
 The import has two problems. First, the import is a "draft layer", but we need a *sketch*. Second, the import puts the top-left corner of the plate drawing at the origin, but we need the center of the plate at the origin.
 
@@ -167,11 +160,13 @@ The *draft to sketch* process converts the drawing to elements that are constrai
 
 Since we'll use this sketch to define a *pocket* (cut) in the plate file we need to make sure there are no overlapping elements in the sketch (this is especially present when you've defined overlapping switch position options). We also don't need the outline frame, since we already have the shape of the plate.
 
+{% dualImage "../../assets/img/2/2/is02" "d-block mx-auto w640" %}
+
 To fix this we will select all the unwanted and overlapping elements (*lines* and *arcs*) and toggle them to construction geometries. Then place new lines and arcs that define the combined shapes that your plate will need to host the switch options. (This is also a good time to round off any sharp edges.) Remember that lines cannot overlap, so if they do, it is better to mark the overlapping lines as construction geometries and redraw the combined line. Any line overlaps will result in *"line not closed"* errors later. You should at the end of this have a sketch that defines your switch cut outs.
 
-{% dualImage "../../assets/img/2/2/is2" "d-block mx-auto w640" %}
+{% dualImage "../../assets/img/2/2/is03" "d-block mx-auto w640" %}
 
-#### Copy the sketch
+##### Copy the sketch
 
 Select the sketch *object pick* list and copy the sketch to the clipboard. Then open the file with the parametric plate body, and paste the sketch there.
 

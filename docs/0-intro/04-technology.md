@@ -1,5 +1,6 @@
 ---
 title: Technology
+author: silvinor
 style: >-
   #main-content ul { margin-bottom: 1rem !important; }
   #main-content ul ul ul { margin-bottom: 0 !important; }
@@ -77,7 +78,15 @@ In comparison with standard "MX" sized switches, low-profile switches require co
 | Cherry       | MX Low Profile 2.0 | `MX LP 2.0` | MX cross    |
 | Cherry       | ML                 | `ML1A`      | Proprietary |
 
-### <i class="fas">3.</i> Other form-factors
+### <i class="fas">3.</i> Electro Magnetic Hall Effect (HE) / TMR
+
+`[[TODO: Cover HE/TMR Switches]]`
+
+### <i class="fas">4.</i> Electro Capacitive (EC)
+
+`[[TODO: Cover EC Switches]]`
+
+### <i class="fas">5.</i> Other form-factors
 
 **Medium-profile (MP) switches**
 
@@ -108,6 +117,12 @@ Some switch technologies are hard for a custom maker to build with. These includ
 - Rubber dome and membrane: few hobby parts exist.
 - Buckling spring: the switches need a special frame, and few parts exist.
 - Inductive: these switches are rare and mostly proprietary.
+
+This guide considers these switch technologies to be **out of scope**{: .text-danger}.
+
+**Vintage switch technologies**
+
+There is a subgroup of keyboard-making enthusiasts who develop new keyboards around vintage keyboard technologies. This is an interesting segment of custom keyboard building, driven not by the intention of manufacturing in volume, but rather by the pursuit of personal, one-off projects. It is built on the premise of salvaging retro "donor" keyboards for their switches, keycaps and stabilisers, and then designing new PCBs and cases around those components. Switch technologies encountered in this space include Alps SKCL/SKCM (Complicated Alps), Alps SKCC (Tall Alps), Omron B3G and B3G-S, Hi-Tek Series 725 (Space Invaders), SMK (Monterey), Futaba MA, Mitsumi mechanical switches and early Cherry M-series switches.
 
 This guide considers these switch technologies to be **out of scope**{: .text-danger}.
 

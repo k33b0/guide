@@ -1,5 +1,6 @@
 ---
 title: Getting Started
+author: silvinor
 style: >-
   .centered {
     margin-left: auto;
@@ -92,11 +93,11 @@ When one part must fit inside another, you cannot design to exact sizes. No mach
 Your PCB and your case each have their own tolerance:
 
 - A PCB maker cuts the board outline to about ±0.1–0.2 mm (±4–8 mil).
-- A machine shop cuts an aluminium case to a general tolerance class from ISO 2768-1, unless your drawing gives a tighter one. Most shops use class *m* (medium) by default. Class *f* (fine) costs more.
+- A machine shop cuts an aluminium case to a general tolerance class from ISO 2768-1, unless your drawing gives a tighter one. The standard has four classes: *f* (fine), *m* (medium), *c* (coarse) and *v* (very coarse). Most shops use class *m* by default. Class *f* costs more.
 
 In ISO 2768-1, the tolerance grows with the length that is measured. The table shows the values for straight lengths, with three keyboard sizes as examples:
 
-| Nominal length | Example | f (fine) | m (medium) |
+| Nominal length | Example | *f* (fine) | *m* (medium) |
 |---|---|:---:|:---:|
 | over 30 up to 120 mm | Numpad height, 6.25u: 119.06 mm (4688 mil) | ±0.15 mm (6 mil) | ±0.3 mm (12 mil) |
 | over 120 up to 400 mm | 60% width, 15u: 285.75 mm (11250 mil) | ±0.2 mm (8 mil) | ±0.5 mm (20 mil) |
@@ -104,11 +105,11 @@ In ISO 2768-1, the tolerance grows with the length that is measured. The table s
 
 The standard has a second table for outside radii and chamfer heights. A 0.5 mm (20 mil) chamfer has a tolerance of ±0.2 mm (8 mil) in both classes. That is 40% of its size.
 
-Now take the worst case. You draw the pocket for a 60% PCB at exactly 285.75 mm, with no gap. The PCB maker cuts the board 0.2 mm (8 mil) too wide. The machine shop cuts the pocket 0.5 mm (20 mil) too narrow, which is still in class m. Both parts pass inspection, but the PCB is now 0.7 mm (28 mil) wider than the pocket. The mount cannot work, and the PCB does not even go into the case.
+Now take the worst case. You draw the pocket for a 60% PCB at exactly 285.75 mm, with no gap. The PCB maker cuts the board 0.2 mm (8 mil) too wide. The machine shop cuts the pocket 0.5 mm (20 mil) too narrow, which is still in class *m*. Both parts pass inspection, but the PCB is now 0.7 mm (28 mil) wider than the pocket. The mount cannot work, and the PCB does not even go into the case.
 
 To prevent this, add the two tolerances together and make the gap larger than the total. A gap of 0.5 mm (20 mil) on each side is a good general rule. It gives 1 mm (39 mil) across the width, which is more than the 0.7 mm (28 mil) worst case for a 60% case.
 
-The rule has a limit on large boards. A full-size case in class m can be 0.8 mm (31 mil) too small, and its PCB 0.2 mm (8 mil) too large. That is 1 mm (39 mil) in total, so the gap is used up completely. For a full-size case, use a larger gap or ask for class f.
+The rule has a limit on large boards. A full-size case in class *m* can be 0.8 mm (31 mil) too small, and its PCB 0.2 mm (8 mil) too large. That is 1 mm (39 mil) in total, so the gap is used up completely. For a full-size case, use a larger gap or ask for class *f*.
 
 The gap also changes in the other direction. In the best case, the PCB is 0.2 mm (8 mil) too small and the pocket 0.5 mm (20 mil) too large. The gap then grows to 1.7 mm (67 mil) across the width. Your mount must work at both ends of this range. A gummy O-ring mount has room for this. The cord is about 3.5 mm (138 mil) thick. A change of less than 1 mm (39 mil) on each side still leaves it room to work.
 

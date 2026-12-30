@@ -1,5 +1,6 @@
 ---
 title: Home
+author: silvinor
 fa: fas fa-home
 description: Designing a custom keyboard.
 style: >-
@@ -15,6 +16,18 @@ New here? Read the [Start here <i class="fa">→</i> Welcome](0-intro/01-welcome
 Already know what you want to make? Pick your starting point:
 
 <div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
+  <div class="col">
+    <div class="card h-100 rounded-4 uc">
+      <img class="card-img-top shadow" src="assets/img/card-fw.svg">
+      <div class="card-body">
+        <h5 class="card-title"><i class="fas fa-code"></i> Firmware</h5>
+        <p class="card-text">Use open-source code to develop firmware for a keyboard.</p>
+      </div>
+      <div class="card-footer text-center">
+        <a class="btn btn-outline-primary" href="firmware/get-started/">Get Started</a>
+      </div>
+    </div>
+  </div>
   <div class="col">
     <div class="card h-100 rounded-4 uc">
       <img class="card-img-top shadow" src="assets/img/card-pcb.svg">
@@ -38,18 +51,6 @@ Already know what you want to make? Pick your starting point:
         <a class="btn btn-outline-primary" href="case/get-started/">Get Started</a>
       </div>
       </div>
-  </div>
-  <div class="col">
-    <div class="card h-100 rounded-4 uc">
-      <img class="card-img-top shadow" src="assets/img/card-fw.svg">
-      <div class="card-body">
-        <h5 class="card-title"><i class="fas fa-code"></i> Firmware</h5>
-        <p class="card-text">Use open-source code to develop firmware for a keyboard.</p>
-      </div>
-      <div class="card-footer text-center">
-        <a class="btn btn-outline-primary" href="firmware/get-started/">Get Started</a>
-      </div>
-    </div>
   </div>
 </div>
 

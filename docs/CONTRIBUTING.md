@@ -227,8 +227,10 @@ Describe what the image shows in a sentence, in `![alt text](path)` or the `alt`
 - [ ] No brand, manufacturer or shop names, and no shop or affiliate links.
 - [ ] New images are compressed and have alt text.
 - [ ] New images are readable in both light and dark mode.
+- [ ] New images are only as large as they need to be (text is legible).
 - [ ] The tools table is updated if a tool version changed.
 - [ ] If I used AI tools, I have checked and understand every line of what I submit.
+- [ ] Content PRs are not mixed with tooling (MkDocs) changes.
 - [ ] I have the right to relinquish license for this work.
 
 ## Questions

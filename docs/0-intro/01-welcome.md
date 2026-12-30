@@ -1,5 +1,6 @@
 ---
 title: Welcome
+author: silvinor
 description: Design a custom keyboard from scratch, with a case in FreeCAD, a PCB in KiCad, and firmware in QMK or ZMK, with one numpad as the worked example.
 ---
 
@@ -15,13 +16,13 @@ The guide has three parts, and you can start with any of them:
 
 | Part | Tool | What the example shows |
 | --- | --- | --- |
+| **Firmware** | VSCode<br>QMK or ZMK | The code that runs the PCB and communicates with the computer. |
 | **PCB** | KiCAD | A schematic and a routed printed circuit board (PCB). |
-| **Firmware** | VSCode<br>QMK & ZMK | The code that runs the PCB and communicates with the computer. |
 | **Case** | FreeCAD | A gasket-mount case, designed for CNC-machined aluminium. |
 
 Everything here is open source: the tools, the guide, and the design files.
 
 !!! Info "Standing on the shoulders of others"
-    This guide wouldn't exist without the people who wrote theirs first: [ai03's wiki](https://wiki.ai03.com/), [ruiqimao's keyboard PCB guide](https://github.com/ruiqimao/keyboard-pcb-guide), [ai03's keyboard PCB guide](https://github.com/ai03-2725/ai03-keyboard-pcb-guide) and [ebastler's ZMK design guide](https://github.com/ebastler/zmk-designguide). Read them too. They go deep where this guide stays practical.
+    This guide wouldn't exist without the people who wrote theirs first: [ai03's wiki](https://wiki.ai03.com/), [ruiqimao's keyboard PCB guide](https://github.com/ruiqimao/keyboard-pcb-guide), [ai03's keyboard PCB guide](https://github.com/ai03-2725/ai03-keyboard-pcb-guide) and [ebastler's ZMK design guide](https://github.com/ebastler/zmk-designguide). *(The more you know...)*
 
 <i class="asterism fas">*</i>
